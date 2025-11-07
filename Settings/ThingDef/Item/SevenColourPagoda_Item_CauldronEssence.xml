@@ -1,0 +1,1181 @@
+<ThingDefs><List>
+
+<!-- Items that all act as Essence gathering resources-->
+<!--Mainly Built using the Spirit Essence Cauldron or found via Story items from that cauldron (WIP)-->
+
+<!--Basic element gi gathering item-->
+
+	<ThingDef Type="Item" Name="Item_OldWoodEssence" Parent="WoodBase">
+		<ThingName>Oldwood Essence</ThingName>	
+		<Desc>A piece of ancient wood that is rich in Qi. \n[size=10][color=#D06508]Gathers Wood Qi.[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\OldWoodEss.png</TexPath>
+		<MaxStack>9999</MaxStack>
+		<Rate>5</Rate>
+		<Beauty>12</Beauty>
+		<ElementKind>Mu</ElementKind>
+		<Item>
+			<NotFengshuiItem>0</NotFengshuiItem>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Hard1</li>
+			</PhysicalLables>
+				<BeMaterial>
+					<NamePrefix>Oldwood Essence</NamePrefix>
+					<RateWhenBeMain>5</RateWhenBeMain>
+					<WorkSpeedCoefficientWhenBeMain>1.5</WorkSpeedCoefficientWhenBeMain>
+					
+					<BeautyWhenBeMain>4</BeautyWhenBeMain>
+					<ElementPowerWhenBeMain>3</ElementPowerWhenBeMain>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>10</WorkToMake>
+				<CostItems>
+					<Item name = "Item_Wood" count = "3"/>
+					<Item name = "Item_LingStone" count = "2"/>
+					<Item name = "Item_LingQiShuiYC" count = "1"/>
+				</CostItems>
+			</BeMade>			
+		</Item>
+		<Ling>
+			<AddionLing>20</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Mu</Kind>
+			<Value>3</Value>         
+			<Radius>2</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_FireCoppperEssence" Parent="RockBase">
+		<ThingName>Copper Essence</ThingName>	
+		<Desc>A fragment of Fire Copper Ore that is rich in Qi. \n[size=10][color=#D06508]Gathers Fire Qi[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\FireCopperEss.png</TexPath>
+		<MaxStack>9999</MaxStack>
+		<Rate>5</Rate>
+		<Beauty>12</Beauty>
+		<ElementKind>Huo</ElementKind>
+		<Item>
+			<NotFengshuiItem>0</NotFengshuiItem>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Hard1</li>
+			</PhysicalLables>
+			<BeMaterial>
+					<NamePrefix>Copper Essence</NamePrefix>
+					<RateWhenBeMain>5</RateWhenBeMain>
+					<WorkSpeedCoefficientWhenBeMain>1.5</WorkSpeedCoefficientWhenBeMain>
+					
+					<BeautyWhenBeMain>4</BeautyWhenBeMain>
+					<ElementPowerWhenBeMain>3</ElementPowerWhenBeMain>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>10</WorkToMake>
+				<CostItems>
+					<Item name = "Item_CopperRock" count = "3"/>
+					<Item name = "Item_LingStone" count = "2"/>
+					<Item name = "Item_LingQiShuiYC" count = "1"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<Heat>
+			<Value>25</Value>
+			<RoomValue>25</RoomValue>
+			<Radius>2</Radius>
+			<FailRadius>1</FailRadius>
+			<Failing>0.9</Failing>
+			<SkipSelf>1</SkipSelf>
+		</Heat>
+		<Ling>
+			<AddionLing>20</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Huo</Kind>
+			<Value>3</Value>         
+			<Radius>2</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_IronMetalEssence" Parent="MetalBase">
+		<ThingName>Metal Essence</ThingName>	
+		<Desc>A fragment of Iron Metal Ore that is rich in Qi. \n[size=10][color=#D06508]Gathers Metal Qi.[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\IronMetalEss.png</TexPath>
+		<MaxStack>9999</MaxStack>
+		<Rate>5</Rate>
+		<Beauty>12</Beauty>
+		<ElementKind>Jin</ElementKind>
+		<Item>
+			<NotFengshuiItem>0</NotFengshuiItem>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Hard1</li>
+			</PhysicalLables>
+			<BeMade>
+				<WorkToMake>10</WorkToMake>	
+				<BeMaterial>
+					<NamePrefix>Iron Essence</NamePrefix>
+					<RateWhenBeMain>5</RateWhenBeMain>
+					<WorkSpeedCoefficientWhenBeMain>1.5</WorkSpeedCoefficientWhenBeMain>
+					<BeautyWhenBeMain>4</BeautyWhenBeMain>
+					<ElementPowerWhenBeMain>3</ElementPowerWhenBeMain>
+				</BeMaterial>
+				<CostItems>
+					<Item name = "Item_IronRock" count = "3"/>
+					<Item name = "Item_LingStone" count = "2"/>
+					<Item name = "Item_LingQiShuiYC" count = "1"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<Ling>
+			<AddionLing>20</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Jin</Kind>
+			<Value>3</Value>         
+			<Radius>2</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_ColdSilverEssence" Parent="RockBase">
+		<ThingName>Cold Silver Essence</ThingName>	
+		<Desc>A fragment of Cold Silver Ore that is rich in Qi. \n[size=10][color=#D06508]Gathers Water Qi[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\ColdSilverEss.png</TexPath>
+		<MaxStack>9999</MaxStack>
+		<Rate>5</Rate>
+		<Beauty>12</Beauty>
+		<ElementKind>Shui</ElementKind>
+		<Item>
+			<NotFengshuiItem>0</NotFengshuiItem>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Hard1</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<NamePrefix>Cold Silver</NamePrefix>
+				<RateWhenBeMain>5</RateWhenBeMain>
+				<WorkSpeedCoefficientWhenBeMain>1.5</WorkSpeedCoefficientWhenBeMain>
+				<BeautyWhenBeMain>4</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>3</ElementPowerWhenBeMain>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>10</WorkToMake>
+				<CostItems>
+					<Item name = "Item_SilverRock" count = "3"/>
+					<Item name = "Item_LingStone" count = "2"/>
+					<Item name = "Item_LingQiShuiYC" count = "1"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<Heat>
+			<Value>-25</Value>
+			<RoomValue>-25</RoomValue>
+			<Radius>2</Radius>
+			<FailRadius>1</FailRadius>
+			<Failing>0.9</Failing>
+			<SkipSelf>1</SkipSelf>
+		</Heat>
+		<Ling>
+			<AddionLing>20</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Shui</Kind>
+			<Value>3</Value>         
+			<Radius>2</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+<!--Intermediate element gi gathering item-->
+
+	<ThingDef Type="Item" Name="Item_FireSpark" Parent="RockBase">
+		<ThingName>Fire Spark</ThingName>	
+		<Desc>A strand of peculiar fire qi, trapped within a natural crystal, eventually it may grow to be something more... \n[size=10][color=#D06508]Gathers Fire Qi[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\FireSpark1.png</TexPath>
+		<MaxStack>9999</MaxStack>
+		<Rate>8</Rate>
+		<Beauty>18</Beauty>
+		<ElementKind>Huo</ElementKind>
+		<Item>
+			<NotFengshuiItem>0</NotFengshuiItem>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Hard1</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<NamePrefix>Flamespark</NamePrefix>
+				<RateWhenBeMain>5</RateWhenBeMain>
+				<WorkSpeedCoefficientWhenBeMain>1.5</WorkSpeedCoefficientWhenBeMain>
+				
+				<BeautyWhenBeMain>4</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>3</ElementPowerWhenBeMain>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>10</WorkToMake>
+				<CostItems> 
+					<Item name = "Item_LingQiShuiYC" count = "2"/>
+					<Item name = "Item_FireCoppperEssence" count = "3"/>
+					<Item name = "Item_JadeBlock" count = "1"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<Heat>
+			<Value>50</Value>
+			<RoomValue>50</RoomValue>
+			<Radius>2</Radius>
+			<FailRadius>1</FailRadius>
+			<Failing>0.9</Failing>
+			<SkipSelf>1</SkipSelf>
+		</Heat>
+		<Ling>
+			<AddionLing>40</AddionLing>
+			<AddionRadius>4</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Huo</Kind>
+			<Value>6</Value>         
+			<Radius>3</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_OriginShard" Parent="RockBase">
+		<ThingName>Origin Shard</ThingName>	
+		<Desc>A naturally forming crystal has condensed a tiny amount of Water Origin Qi during its formation aeons ago. Eventually it may become something more...\n [size=10][color=#D06508]Gathers Water Qi[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\OriginShard1.png</TexPath>
+		<MaxStack>9999</MaxStack>
+		<Rate>8</Rate>
+		<Beauty>18</Beauty>
+		<ElementKind>Shui</ElementKind>
+		<Item>
+			<NotFengshuiItem>0</NotFengshuiItem>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Hard1</li>
+			</PhysicalLables>
+			<BeMaterial>
+					<NamePrefix>Origin</NamePrefix>
+					<RateWhenBeMain>5</RateWhenBeMain>
+					<WorkSpeedCoefficientWhenBeMain>1.5</WorkSpeedCoefficientWhenBeMain>
+					
+					<BeautyWhenBeMain>4</BeautyWhenBeMain>
+					<ElementPowerWhenBeMain>3</ElementPowerWhenBeMain>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>10</WorkToMake>
+						<CostItems>
+						<Item name = "Item_LingQiShuiYC" count = "2"/>
+						<Item name = "Item_ColdSilverEssence" count = "5"/>
+						<Item name = "Item_JadeBlock" count = "5"/>
+						</CostItems>
+				</BeMade>
+		</Item>
+		<Heat>
+			<Value>-50</Value>
+			<RoomValue>-50</RoomValue>
+			<Radius>2</Radius>
+			<FailRadius>1</FailRadius>
+			<Failing>0.9</Failing>
+			<SkipSelf>1</SkipSelf>
+		</Heat>
+		<Ling>
+			<AddionLing>40</AddionLing>
+			<AddionRadius>4</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Shui</Kind>
+			<Value>6</Value>         
+			<Radius>3</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+<!--Advanced element gi gathering item-->
+
+	<ThingDef Type="Item" Name="Item_LifeWoodEmbryo" Parent="WoodBase">
+		<ThingName>Lifewood Embryo</ThingName>	
+		<Desc>So deep rooted is the Qi twisting within this wood that it has severed its reliance on the vitality of its parent tree and seeths with latent potential...\n [size=10][color=#D06508]Gathers Wood Qi. \nCan become a treasure.[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\LifeSpiritEmbryo.png</TexPath>
+		<FabaoTexPath>Spr\Object\Items\EmbryoTreasureWood.png</FabaoTexPath>	
+		<MaxStack>500</MaxStack>
+		<Rate>8</Rate>
+		<Beauty>18</Beauty>
+		<ElementKind>Mu</ElementKind>
+		<Item Kind="Equipment">
+			<Prices>
+				<li PriceTag="School">
+					<BuyPrice Value="6500"/>
+					<SalePrice Value="150" />
+				</li>
+				<li PriceTag="Trade">
+					<BuyPrice Value="5000" />
+					<SalePrice Value="100" />
+				</li>
+				<li PriceTag="Auction">
+					<BuyPrice Value="2500" />
+					<SalePrice Value="0" />
+				</li>
+				<TalkType>2</TalkType>
+				<BaseCount>1</BaseCount>
+			</Prices>
+			<NotFengshuiItem>0</NotFengshuiItem>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Hard1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+				<BeMaterial>
+					<NamePrefix>Lifewood</NamePrefix>
+					<RateWhenBeMain>8</RateWhenBeMain>
+					<WorkSpeedCoefficientWhenBeMain>1.5</WorkSpeedCoefficientWhenBeMain>
+					
+					<BeautyWhenBeMain>8</BeautyWhenBeMain>
+					<ElementPowerWhenBeMain>6</ElementPowerWhenBeMain>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>10</WorkToMake>
+				<CostItems>
+					<Item name = "Item_OldWoodEssence" count = "10"/>
+					<Item name = "Item_ParasolWood" count = "1"/>
+					<Item name = "Item_MonsterBlood" count = "1"/>
+					<Item name = "Item_OriginShard" count = "1"/>
+				</CostItems>
+			</BeMade>
+			<Fabao>
+				<ActiveCondition>
+					<Condition eventid = "KillCount" des = "Kill 25 creatures carrying the Embryo" needcount = "25" />
+					<Condition eventid = "UseNpcLing" des = "Use Qi" needcount = "1000000" />
+				</ActiveCondition>
+				<SpecialAbility>
+					<Ability Kind="AtkRateDamageAddp" fParam1="1" fParam2="0.5" nParam1="0" sParam1="Tu" Desc="50% increased damage against Earth Target"/>
+					<Ability Kind="Sync_AddEquptDataModifier" sParam1="Modifier_QiWoodRes10" Desc="Increase Wood Resistance"/>
+				</SpecialAbility>
+			</Fabao>			
+		</Item>
+		<Ling>
+			<AddionLing>60</AddionLing>
+			<AddionRadius>4</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Mu</Kind>
+			<Value>6</Value>         
+			<Radius>2</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_YangFlameEmbryo" Parent="RockBase">	
+		<ThingName>Yang Flame Embryo</ThingName>	
+		<Desc>More than Qi but less than life, the thread of Yang fire sealed within this rock pulses with latent potentia...\n [size=10][color=#D06508]Gathers Fire Qi. \nCan become a treasure.[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\YangFlameEmbryo.png</TexPath>
+		<FabaoTexPath>Spr\Object\Items\EmbryoTreasureFire.png</FabaoTexPath>
+		<MaxStack>500</MaxStack>
+		<Rate>8</Rate>
+		<Beauty>18</Beauty>
+		<ElementKind>Huo</ElementKind>
+		<Item Kind="Equipment">
+			<Prices>
+				<li PriceTag="School">
+					<BuyPrice Value="6500"/>
+					<SalePrice Value="150" />
+				</li>
+				<li PriceTag="Trade">
+					<BuyPrice Value="5000" />
+					<SalePrice Value="100" />
+				</li>
+				<li PriceTag="Auction">
+					<BuyPrice Value="2500" />
+					<SalePrice Value="0" />
+				</li>
+				<TalkType>2</TalkType>
+				<BaseCount>1</BaseCount>
+			</Prices>
+			<NotFengshuiItem>0</NotFengshuiItem>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Hard1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMaterial>
+					<NamePrefix>Yang Flame</NamePrefix>
+					<RateWhenBeMain>8</RateWhenBeMain>
+					<WorkSpeedCoefficientWhenBeMain>1.5</WorkSpeedCoefficientWhenBeMain>
+					
+					<BeautyWhenBeMain>8</BeautyWhenBeMain>
+					<ElementPowerWhenBeMain>6</ElementPowerWhenBeMain>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>10</WorkToMake>
+				<CostItems>
+					<Item name = "Item_FireSpark" count = "5"/>
+					<Item name = "Item_SoulPearl" count = "1"/>
+					<Item name = "Item_MonsterBlood" count = "1"/>
+					<Item name = "Item_LingCrystal" count = "1"/>
+				</CostItems>
+			</BeMade>
+			<Fabao>
+				<ActiveCondition>
+					<Condition eventid = "KillCount" des = "Kill 25 creatures carrying the Embryo" needcount = "25" />
+					<Condition eventid = "UseNpcLing" des = "Use Qi" needcount = "1000000" />
+				</ActiveCondition>
+				<SpecialAbility>
+					<Ability Kind="AtkRateDamageAddp" fParam1="1" fParam2="0.5" nParam1="0" sParam1="Jin" Desc="50% increased damage against Metal Target"/>
+					<Ability Kind="Sync_AddEquptDataModifier" sParam1="Modifier_QiFireRes10" Desc="Increase Fire Resistance"/>
+				</SpecialAbility>
+			</Fabao>
+		</Item>
+		<Heat>
+			<Value>75</Value>
+			<RoomValue>75</RoomValue>
+			<Radius>2</Radius>
+			<FailRadius>1</FailRadius>
+			<Failing>0.9</Failing>
+			<SkipSelf>1</SkipSelf>
+		</Heat>
+		<Ling>
+			<AddionLing>60</AddionLing>
+			<AddionRadius>4</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Huo</Kind>
+			<Value>9</Value>         
+			<Radius>3</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_SpiritJadeEmbryo" Parent="RockBase">	
+		<ThingName>Spirit-Jade Embryo</ThingName>	
+		<Desc>A tiny thread of Earthcore has manifested inside this Piece of Spirit Jade thanks to the Essence Cauldron. \n[size=10][color=#D06508]Gathers Earth Qi.\nMay be turned into a treasure.[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\SpiritJadeEmbryo.png</TexPath>
+		<FabaoTexPath>Spr\Object\Items\EmbryoTreasureEarth.png</FabaoTexPath>
+		<MaxStack>500</MaxStack>
+		<SelectAble>1</SelectAble>
+		<Rate>10</Rate>
+		<Beauty>18</Beauty>
+		<ElementKind>Tu</ElementKind>
+		<Item Kind="Equipment">
+			<Prices>
+				<li PriceTag="School">
+					<BuyPrice Value="6500"/>
+					<SalePrice Value="150" />
+				</li>
+				<li PriceTag="Trade">
+					<BuyPrice Value="5000" />
+					<SalePrice Value="100" />
+				</li>
+				<li PriceTag="Auction">
+					<BuyPrice Value="2500" />
+					<SalePrice Value="0" />
+				</li>
+				<TalkType>2</TalkType>
+				<BaseCount>1</BaseCount>
+			</Prices>
+			<NotFengshuiItem>0</NotFengshuiItem>
+			<PhysicalLables>
+			<li>Light1</li>
+			<li>Heavy1</li>
+			<li>Hard2</li>
+			<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<NamePrefix>Spirit Jade</NamePrefix>
+				<RateWhenBeMain>9</RateWhenBeMain>
+				<WorkSpeedCoefficientWhenBeMain>2</WorkSpeedCoefficientWhenBeMain>
+				
+				<BeautyWhenBeMain>12</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>7</ElementPowerWhenBeMain>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>100</WorkToMake>
+				<CostItems>
+					<Item name = "Item_JadeEssence" count = "5"/>
+					<Item name = "Item_LingQiShuiYC" count = "5"/>
+					<Item name = "Item_MonsterBlood" count = "1"/>
+					<Item name = "Item_LingCrystal" count = "1"/>
+				</CostItems>
+			</BeMade>
+			<Fabao>
+				<ActiveCondition>
+					<Condition eventid = "KillCount" des = "Kill 25 creatures carrying the Embryo" needcount = "25" />
+					<Condition eventid = "UseNpcLing" des = "Use Qi" needcount = "1000000" />
+				</ActiveCondition>
+				<SpecialAbility>
+					 <Ability Kind="AtkRateDamageAddp" fParam1="1" fParam2="0.5" nParam1="0" sParam1="Shui" Desc="50% increased damage against Water Target"/>
+					<Ability Kind="Sync_AddEquptDataModifier" sParam1="Modifier_QiEarthRes10" Desc="Increase Earth Resistance"/>
+				</SpecialAbility>
+			</Fabao>	
+		</Item>
+		<Ling>
+			<AddionLing>60</AddionLing>
+			<AddionRadius>4</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Tu</Kind>
+			<Value>6</Value>         
+			<Radius>3</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_AbyssalGoldEmbryo" Parent="RockBase">
+		<ThingName>Abyssal Gold Embryo</ThingName>	
+		<Desc> Abyssal Gold forms at the base of the deepest edges of other metal veins and frequently contains metal Qi. The Qi in this lump of ore is close to becoming something more.\n[size=10][color=#D06508]Gathers Metal Qi. \nCan become a treasure.[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\AbyssalGoldEmbryo.png</TexPath>
+		<FabaoTexPath>Spr\Object\Items\EmbryoTreasureMetal.png</FabaoTexPath>	
+		<MaxStack>500</MaxStack>
+		<Rate>8</Rate>
+		<Beauty>18</Beauty>
+		<ElementKind>Jin</ElementKind>
+		<Item Kind="Equipment">
+			<Prices>
+				<li PriceTag="School">
+					<BuyPrice Value="6500"/>
+					<SalePrice Value="150" />
+				</li>
+				<li PriceTag="Trade">
+					<BuyPrice Value="5000" />
+					<SalePrice Value="100" />
+				</li>
+				<li PriceTag="Auction">
+					<BuyPrice Value="2500" />
+					<SalePrice Value="0" />
+				</li>
+				<TalkType>2</TalkType>
+				<BaseCount>1</BaseCount>
+			</Prices>
+			<NotFengshuiItem>0</NotFengshuiItem>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Hard1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<NamePrefix>AbyssGold Embryo</NamePrefix>
+				<RateWhenBeMain>8</RateWhenBeMain>
+				<WorkSpeedCoefficientWhenBeMain>1.5</WorkSpeedCoefficientWhenBeMain>
+				
+				<BeautyWhenBeMain>8</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>6</ElementPowerWhenBeMain>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>10</WorkToMake>
+				<CostItems>
+					<Item name = "Item_IronMetalEssence" count = "5"/>
+					<Item name = "Item_SoulPearl" count = "1"/>
+					<Item name = "Item_MonsterBlood" count = "1"/>
+					<Item name = "Item_LingCrystal" count = "1"/>
+				</CostItems>
+			</BeMade>
+			<Fabao>
+				<ActiveCondition>
+					<Condition eventid = "KillCount" des = "Kill 25 creatures carrying the Embryo" needcount = "25" />
+					<Condition eventid = "UseNpcLing" des = "Use Qi" needcount = "1000000" />
+				</ActiveCondition>
+				<SpecialAbility>
+					<Ability Kind="AtkRateDamageAddp" fParam1="1" fParam2="0.5" nParam1="0" sParam1="Mu" Desc="50% increased damage against Wood Target"/>
+					<Ability Kind="Sync_AddEquptDataModifier" sParam1="Modifier_QiMetalRes10" Desc="Increase Metal Resistance"/>
+				</SpecialAbility>
+			</Fabao>
+		</Item>
+		<Heat>
+			<Value>-10</Value>
+			<RoomValue>-10</RoomValue>
+			<Radius>2</Radius>
+			<FailRadius>1</FailRadius>
+			<Failing>0.9</Failing>
+			<SkipSelf>1</SkipSelf>
+		</Heat>
+		<Ling>
+			<AddionLing>60</AddionLing>
+			<AddionRadius>4</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Jin</Kind>
+			<Value>6</Value>         
+			<Radius>3</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_YinOriginEmbryo" Parent="RockBase">
+		<ThingName>Yin Origin Embryo</ThingName>	
+		<Desc>More than Qi but less than life, the Icy, Gaseous Yin Origin sealed within pulses with latent potentia...\n[size=10][color=#D06508]Gathers Water Qi. \nCan become a treasure.[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\YinOriginEmbryo.png</TexPath>
+		<FabaoTexPath>Spr\Object\Items\EmbryoTreasureWater.png</FabaoTexPath>	
+		<MaxStack>500</MaxStack>
+		<Rate>8</Rate>
+		<Beauty>18</Beauty>
+		<ElementKind>Shui</ElementKind>
+		<Item Kind="Equipment">
+			<Prices>
+				<li PriceTag="School">
+					<BuyPrice Value="6500"/>
+					<SalePrice Value="150" />
+				</li>
+				<li PriceTag="Trade">
+					<BuyPrice Value="5000" />
+					<SalePrice Value="100" />
+				</li>
+				<li PriceTag="Auction">
+					<BuyPrice Value="2500" />
+					<SalePrice Value="0" />
+				</li>
+				<TalkType>2</TalkType>
+				<BaseCount>1</BaseCount>
+			</Prices>
+			<NotFengshuiItem>0</NotFengshuiItem>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Hard1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMaterial>
+					<NamePrefix>Yin Embryo</NamePrefix>
+					<RateWhenBeMain>8</RateWhenBeMain>
+					<WorkSpeedCoefficientWhenBeMain>1.5</WorkSpeedCoefficientWhenBeMain>
+					
+					<BeautyWhenBeMain>8</BeautyWhenBeMain>
+					<ElementPowerWhenBeMain>6</ElementPowerWhenBeMain>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>10</WorkToMake>
+					<CostItems>
+						<Item name = "Item_OriginShard" count = "5"/>
+						<Item name = "Item_SoulPearl" count = "1"/>
+						<Item name = "Item_MonsterBlood" count = "1"/>
+						<Item name = "Item_LingCrystal" count = "1"/>
+					</CostItems>
+				</BeMade>
+			<Fabao>
+				<ActiveCondition>
+					<Condition eventid = "KillCount" des = "Kill 25 creatures carrying the Embryo" needcount = "25" />
+					<Condition eventid = "UseNpcLing" des = "Use Qi" needcount = "1000000" />
+				</ActiveCondition>
+				<SpecialAbility>
+					<Ability Kind="AtkRateDamageAddp" fParam1="1" fParam2="0.5" nParam1="0" sParam1="Huo" Desc="50% increased damage against Fire Target"/>
+					<Ability Kind="Sync_AddEquptDataModifier" sParam1="Modifier_QiWaterRes10" Desc="Increase Water Resistance"/>
+				</SpecialAbility>
+			</Fabao>
+		</Item>
+		<Heat>
+			<Value>-75</Value>
+			<RoomValue>-75</RoomValue>
+			<Radius>2</Radius>
+			<FailRadius>1</FailRadius>
+			<Failing>0.9</Failing>
+			<SkipSelf>1</SkipSelf>
+		</Heat>
+		<Ling>
+			<AddionLing>60</AddionLing>
+			<AddionRadius>4</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Shui</Kind>
+			<Value>6</Value>         
+			<Radius>3</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+<!--Immortal Grade Qi Gathering Item-->
+
+	<ThingDef Type="Item" Name="Item_AncientWitheredEssence" Parent="DanBase">
+		<ThingName>Ancient Withered Essence Seed</ThingName>	
+		<Desc>An elemental essence seed formed from the distillation of pure Life and Wood Qi from a Withered Vine, It seems a bit hungry...\n [size=10][color=#D06508]Gathers Wood Qi, can be used as a pill by Inner discples[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\EssenceWitherWood.png</TexPath>
+		<Rate>12</Rate>
+		<Beauty>20</Beauty>
+		<MaxStack>50</MaxStack>
+		<ElementKind>Mu</ElementKind>
+		<Item Lable="LingStone">
+			<Prices>
+				<li PriceTag="School">
+					<BuyPrice Value="10000"/>
+					<SalePrice Value="150" />
+				</li>
+				<li PriceTag="Trade">
+					<BuyPrice Value="7500" />
+					<SalePrice Value="100" />
+				</li>
+				<li PriceTag="Auction">
+					<BuyPrice Value="3525" />
+					<SalePrice Value="0" />
+				</li>
+				<TalkType>2</TalkType>
+				<BaseCount>1</BaseCount>
+			</Prices>
+			<BeMaterial>
+					<NamePrefix></NamePrefix>
+					<CostMultiplier>1</CostMultiplier>
+			</BeMaterial>
+			<PhysicalLables>
+				<li>Heavy1</li>
+				<li>Hard1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMade>
+					<WorkToMake>100</WorkToMake>
+					<CostItems>
+						<Item name = "Item_LingQiShuiYC" count = "2"/>
+						<Item name = "Item_LingCrystal" count = "2"/>
+						<Item name = "Item_Dan_LingYuanZhong" count = "1"/>
+						<Item name = "Item_LifeWoodEmbryo" count = "1"/>
+					</CostItems>
+			</BeMade>
+			<Elixir>
+				<DiscipleOnly>1</DiscipleOnly>
+				<Ling>1000000</Ling>
+				<Modifier>Dan_LingQiShuiYC</Modifier>
+				<Modifier>Rith_YangEss</Modifier>
+				<Fesistance>0</Fesistance>
+			</Elixir>	
+			<Equip>
+				<ToolModifier>Dan_LingYuanZhong_Equip</ToolModifier>
+				<TemperatureMaxAdd>500</TemperatureMaxAdd>
+				<TemperatureMinAdd>-200</TemperatureMinAdd>
+			</Equip> 	
+		</Item>
+		<Heat>
+			<Value>25</Value>
+			<RoomValue>600</RoomValue>
+			<Radius>5</Radius>
+			<FailRadius>1</FailRadius>
+			<Failing>0.9</Failing>
+			<SkipSelf>1</SkipSelf>
+		</Heat>
+		<Ling>
+		<AddionLing>250</AddionLing>
+		<AddionRadius>3</AddionRadius>
+		<AddionFailing>1</AddionFailing>
+		<AddionFailRadius>1</AddionFailRadius>
+		
+		<Attenuation>0</Attenuation>
+		<Absorption>0</Absorption>
+		<Accommodate>0</Accommodate>
+		</Ling>
+		<Light>
+			<Value>30</Value>
+			<Failing>0.6</Failing>
+			<FailRadius>1</FailRadius>
+			<Radius>2</Radius>
+			<Color>358BA7FF</Color>
+		</Light>
+	</ThingDef>	
+
+	<ThingDef Type="Item" Name="Item_YangEssence" Parent="DanBase">
+		<ThingName>Pure Yang Essence Seed</ThingName>
+		<Desc>An elemental essence seed formed from the distillation of pure Fire qi from a Vermillion Tree, It seems a bit unstable... \n[size=10][color=#D06508]Gathers Fire Qi, can be used as a pill by Inner discples[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\EssenceYangFire.png</TexPath>	
+		<Rate>12</Rate>
+		<Beauty>20</Beauty>
+		<MaxStack>50</MaxStack>
+		<ElementKind>Huo</ElementKind>
+		<Item Lable="LingStone">
+			<Prices>
+				<li PriceTag="School">
+					<BuyPrice Value="10000"/>
+					<SalePrice Value="150" />
+				</li>
+				<li PriceTag="Trade">
+					<BuyPrice Value="7500" />
+					<SalePrice Value="100" />
+				</li>
+				<li PriceTag="Auction">
+					<BuyPrice Value="3525" />
+					<SalePrice Value="0" />
+				</li>
+				<TalkType>2</TalkType>
+				<BaseCount>1</BaseCount>
+			</Prices>
+			<BeMaterial>
+					<NamePrefix></NamePrefix>
+					<CostMultiplier>1</CostMultiplier>
+			</BeMaterial>
+			<PhysicalLables>
+				<li>Heavy1</li>
+				<li>Hard1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMade>
+					<WorkToMake>100</WorkToMake>
+					<CostItems>
+						<Item name = "Item_LingQiShuiYC" count = "2"/>
+						<Item name = "Item_LingCrystal" count = "2"/>
+						<Item name = "Item_Dan_LingYuanZhong" count = "1"/>
+						<Item name = "Item_YangFlameEmbryo" count = "1"/>
+					</CostItems>
+			</BeMade>
+			<Elixir>
+				<DiscipleOnly>1</DiscipleOnly>
+				<Ling>1000000</Ling>
+				<Modifier>Dan_LingQiShuiYC</Modifier>
+				<Modifier>Rith_YangEss</Modifier>
+				<Fesistance>0</Fesistance>
+			</Elixir>	
+			<Equip>
+				<ToolModifier>Dan_LingYuanZhong_Equip</ToolModifier>
+				<TemperatureMaxAdd>500</TemperatureMaxAdd>
+				<TemperatureMinAdd>-200</TemperatureMinAdd>
+			</Equip> 	
+		</Item>
+		<Heat>
+			<Value>200</Value>
+			<RoomValue>600</RoomValue>
+			<Radius>5</Radius>
+			<FailRadius>1</FailRadius>
+			<Failing>0.9</Failing>
+			<SkipSelf>1</SkipSelf>
+		</Heat>
+		<Ling>
+		<AddionLing>250</AddionLing>
+		<AddionRadius>3</AddionRadius>
+		<AddionFailing>1</AddionFailing>
+		<AddionFailRadius>1</AddionFailRadius>
+		
+		<Attenuation>0</Attenuation>
+		<Absorption>0</Absorption>
+		<Accommodate>0</Accommodate>
+		</Ling>
+		<Light>
+			<Value>30</Value>
+			<Failing>0.6</Failing>
+			<FailRadius>1</FailRadius>
+			<Radius>2</Radius>
+			<Color>358BA7FF</Color>
+		</Light>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_ProfoundEarthEssence" Parent="DanBase">
+		<ThingName>Profound Earth Essence Seed</ThingName>
+		<Desc>An elemental essence seed formed from the distillation of Primal Earth Qi from an Ochre Solomon's Seal, It seems a bit odd... \n[size=10][color=#D06508]Gathers Earth Qi, can be used as a pill[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\EssenceProfoundEarth.png</TexPath>	
+		<Rate>12</Rate>
+		<Beauty>20</Beauty>
+		<MaxStack>50</MaxStack>
+		<ElementKind>Tu</ElementKind>
+		<Item Lable="LingStone">
+			<Prices>
+				<li PriceTag="School">
+					<BuyPrice Value="10000"/>
+					<SalePrice Value="150" />
+				</li>
+				<li PriceTag="Trade">
+					<BuyPrice Value="7500" />
+					<SalePrice Value="100" />
+				</li>
+				<li PriceTag="Auction">
+					<BuyPrice Value="3525" />
+					<SalePrice Value="0" />
+				</li>
+				<TalkType>2</TalkType>
+				<BaseCount>1</BaseCount>
+			</Prices>
+			<BeMaterial>
+					<NamePrefix></NamePrefix>
+					<CostMultiplier>1</CostMultiplier>
+			</BeMaterial>
+			<PhysicalLables>
+				<li>Heavy1</li>
+				<li>Hard1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMade>
+					<WorkToMake>100</WorkToMake>
+					<CostItems>
+						<Item name = "Item_LingQiShuiYC" count = "2"/>
+						<Item name = "Item_LingCrystal" count = "2"/>
+						<Item name = "Item_Dan_LingYuanZhong" count = "1"/>
+						<Item name = "Item_SpiritJadeEmbryo" count = "1"/>
+					</CostItems>
+			</BeMade>
+			<Elixir>
+				<DiscipleOnly>1</DiscipleOnly>
+				<Ling>1000000</Ling>
+				<Modifier>Dan_LingQiShuiYC</Modifier>
+				<Modifier>Rith_YangEss</Modifier>
+				<Fesistance>0</Fesistance>
+			</Elixir>	
+			<Equip>
+				<ToolModifier>Dan_LingYuanZhong_Equip</ToolModifier>
+				<TemperatureMaxAdd>500</TemperatureMaxAdd>
+				<TemperatureMinAdd>-200</TemperatureMinAdd>
+			</Equip> 	
+		</Item>
+		<Heat>
+			<Value>25</Value>
+			<RoomValue>600</RoomValue>
+			<Radius>5</Radius>
+			<FailRadius>1</FailRadius>
+			<Failing>0.9</Failing>
+			<SkipSelf>1</SkipSelf>
+		</Heat>
+		<Ling>
+			<AddionLing>250</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>1</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0</Attenuation>
+			<Absorption>0</Absorption>
+			<Accommodate>0</Accommodate>
+		</Ling>
+		<Light>
+			<Value>30</Value>
+			<Failing>0.6</Failing>
+			<FailRadius>1</FailRadius>
+			<Radius>2</Radius>
+			<Color>358BA7FF</Color>
+		</Light>
+	</ThingDef>	
+
+	<ThingDef Type="Item" Name="Item_ThunderNirvanaEssence" Parent="DanBase">
+		<ThingName>Nirvana Thunder Essence Seed</ThingName>
+		<Desc>An elemental essence seed formed from the distillation of pure Metal and Thunder from a Nirvana Tree, It seems a bit unstable... \n[size=10][color=#D06508]Gathers Metal Qi, can be used as a pill by Inner discples[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\EssenceNirvanaMetal.png</TexPath>	
+		<Rate>12</Rate>
+		<Beauty>20</Beauty>
+		<MaxStack>50</MaxStack>
+		<ElementKind>Jin</ElementKind>
+		<Item Lable="LingStone">
+			<Prices>
+				<li PriceTag="School">
+					<BuyPrice Value="10000"/>
+					<SalePrice Value="150" />
+				</li>
+				<li PriceTag="Trade">
+					<BuyPrice Value="7500" />
+					<SalePrice Value="100" />
+				</li>
+				<li PriceTag="Auction">
+					<BuyPrice Value="3525" />
+					<SalePrice Value="0" />
+				</li>
+				<TalkType>2</TalkType>
+				<BaseCount>1</BaseCount>
+			</Prices>
+			<BeMaterial>
+					<NamePrefix></NamePrefix>
+					<CostMultiplier>1</CostMultiplier>
+			</BeMaterial>
+			<PhysicalLables>
+				<li>Heavy1</li>
+				<li>Hard1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMade>
+					<WorkToMake>100</WorkToMake>
+					<CostItems>
+						<Item name = "Item_LingQiShuiYC" count = "2"/>
+						<Item name = "Item_LingCrystal" count = "2"/>
+						<Item name = "Item_Dan_LingYuanZhong" count = "1"/>
+						<Item name = "Item_AbyssalGoldEmbryo" count = "1"/>
+					</CostItems>
+			</BeMade>
+			<Elixir>
+				<DiscipleOnly>1</DiscipleOnly>
+				<Ling>1000000</Ling>
+				<Modifier>Dan_LingQiShuiYC</Modifier>
+				<Modifier>Rith_YangEss</Modifier>
+				<Fesistance>0</Fesistance>
+			</Elixir>	
+			<Equip>
+				<ToolModifier>Dan_LingYuanZhong_Equip</ToolModifier>
+				<TemperatureMaxAdd>500</TemperatureMaxAdd>
+				<TemperatureMinAdd>-200</TemperatureMinAdd>
+			</Equip> 	
+		</Item>
+		<Heat>
+			<Value>25</Value>
+			<RoomValue>100</RoomValue>
+			<Radius>5</Radius>
+			<FailRadius>1</FailRadius>
+			<Failing>0.9</Failing>
+			<SkipSelf>1</SkipSelf>
+		</Heat>
+		<Ling>
+		<AddionLing>250</AddionLing>
+		<AddionRadius>3</AddionRadius>
+		<AddionFailing>1</AddionFailing>
+		<AddionFailRadius>1</AddionFailRadius>
+		
+		<Attenuation>0</Attenuation>
+		<Absorption>0</Absorption>
+		<Accommodate>0</Accommodate>
+		</Ling>
+		<Light>
+			<Value>30</Value>
+			<Failing>0.6</Failing>
+			<FailRadius>1</FailRadius>
+			<Radius>2</Radius>
+			<Color>358BA7FF</Color>
+		</Light>
+	</ThingDef>	
+
+	<ThingDef Type="Item" Name="Item_YinEssence" Parent="DanBase">
+		<ThingName>Pure Yin Essence Seed</ThingName>
+		<Desc>An elemental essence seed formed from the distillation of pure Water qi from a 5 Colour Lotus, It seems a bit unstable...\n[size=10][color=#D06508]Gathers Water Qi and can be consumed by Inner discples.[/color][/size]</Desc>
+		<TexPath>Spr\Object\Items\EssenceYinWater.png</TexPath>	
+		<Rate>12</Rate>
+		<Beauty>20</Beauty>
+		<MaxStack>50</MaxStack>
+		<ElementKind>Shui</ElementKind>
+		<Item Lable="LingStone">
+			<Prices>
+				<li PriceTag="School">
+					<BuyPrice Value="10000"/>
+					<SalePrice Value="150" />
+				</li>
+				<li PriceTag="Trade">
+					<BuyPrice Value="7500" />
+					<SalePrice Value="100" />
+				</li>
+				<li PriceTag="Auction">
+					<BuyPrice Value="3525" />
+					<SalePrice Value="0" />
+				</li>
+				<TalkType>2</TalkType>
+				<BaseCount>1</BaseCount>
+			</Prices>
+			<BeMaterial>
+					<NamePrefix></NamePrefix>
+					<CostMultiplier>1</CostMultiplier>
+			</BeMaterial>
+			<PhysicalLables>
+				<li>Heavy1</li>
+				<li>Hard1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMade>
+					<WorkToMake>100</WorkToMake>
+					<CostItems>
+						<Item name = "Item_LingQiShuiYC" count = "2"/>
+						<Item name = "Item_LingCrystal" count = "2"/>
+						<Item name = "Item_Dan_LingYuanZhong" count = "1"/>						
+						<Item name = "Item_YinOriginEmbryo" count = "1"/>
+					</CostItems>
+			</BeMade>
+			<Elixir>
+				<DiscipleOnly>1</DiscipleOnly>
+				<Ling>1000000</Ling>
+				<Modifier>Dan_LingQiShuiYC</Modifier>
+				<Modifier>Rith_YangEss</Modifier>
+				<Fesistance>0</Fesistance>
+			</Elixir>	
+			<Equip>
+				<ToolModifier>Dan_LingYuanZhong_Equip</ToolModifier>
+				<TemperatureMaxAdd>500</TemperatureMaxAdd>
+				<TemperatureMinAdd>-200</TemperatureMinAdd>
+			</Equip> 	
+		</Item>
+		<Heat>
+			<Value>-200</Value>
+			<RoomValue>-600</RoomValue>
+			<Radius>5</Radius>
+			<FailRadius>1</FailRadius>
+			<Failing>0.9</Failing>
+			<SkipSelf>1</SkipSelf>
+		</Heat>
+		<Ling>
+		<AddionLing>250</AddionLing>
+		<AddionRadius>3</AddionRadius>
+		<AddionFailing>1</AddionFailing>
+		<AddionFailRadius>1</AddionFailRadius>
+		
+		<Attenuation>0</Attenuation>
+		<Absorption>0</Absorption>
+		<Accommodate>0</Accommodate>
+		</Ling>
+		<Light>
+			<Value>30</Value>
+			<Failing>0.6</Failing>
+			<FailRadius>1</FailRadius>
+			<Radius>2</Radius>
+			<Color>358BA7FF</Color>
+		</Light>
+	</ThingDef>
+
+<!--Add more here-->
+
+</List></ThingDefs>

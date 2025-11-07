@@ -1,0 +1,13 @@
+Production Buildings
+- Recipes reorganized between the four buildings.
+
+Qi Buildings
+- Rebalanced costs of qi gathering arrays.
+- Level locked building as to give progression to high-tier Sect.
+
+Items
+- Some item rebalanced.
+
+Building UI
+- Re-categorized building locations
+- Sect Tier locked certain building as to give progression.

@@ -1,0 +1,92 @@
+<ModifierDefs><List>
+
+	<Modifier Name="Dan_LingQiShuiYC" Type="Normal">
+		<DisplayName>Reiki Water</DisplayName>
+		<Desc>Drinking Reiki water for cultivation practice increases rejuvenation speed and fundamentally increases cultivation speed.</Desc>
+		<MaxStack>1</MaxStack>
+		<Duration>1800</Duration>
+		<Display>1</Display>
+		<Properties>
+			<li Name="DeepPracticeSpeedSpecialCoefficient" BAddV="0.15"/>
+			<li Name="LingAbsorbSpeed" AddP="7"/>
+		</Properties>
+		<Moods>
+			<li>Mood_ZhongLingQiGongNingYC</li>
+		</Moods>
+	</Modifier> 
+
+	<Modifier Name="Dan_ImmortalLingStone" Type="Normal">
+		<DisplayName>Immortal Resonance</DisplayName>
+		<Desc>Temporarily taking leave of your senses you dared to use an Immortal Spirit Stone to cultivate in a lower realm.. and survived!</Desc>
+		<MaxStack>1</MaxStack>
+		<Duration>1800</Duration>
+		<Display>1</Display>
+		<Properties>
+			<li Name="DeepPracticeSpeedSpecialCoefficient" BAddV="3"/>
+			<li Name="LingAbsorbSpeed" AddP="4"/>
+		</Properties>
+		<Moods>
+			<li>Mood_LingStone</li>
+		</Moods>
+	</Modifier>
+
+	<Modifier Name="Dan_ImmortalLingCrystal" Type="Normal">
+		<DisplayName>Immortal Resonance</DisplayName>
+		<Desc>Through base ignorance, or a heaven defying deathwish you tried to use an Immortal Crystal to cultivate.. and didnt explode into your constituant atoms... remarkable.</Desc>
+		<MaxStack>1</MaxStack>
+		<Duration>9000</Duration>
+		<Display>1</Display>
+		<Properties>
+			<li Name="DeepPracticeSpeedSpecialCoefficient" BAddV="5"/>
+			<li Name="LingAbsorbSpeed" AddP="8"/>
+		</Properties>
+		<Moods>
+			<li>Mood_LingStone1</li>
+		</Moods>
+	</Modifier>
+
+	<Modifier Name="Rith_ParasolEss" Type="Normal">
+		<DisplayName>Parasol Essence Seed</DisplayName>
+		<Desc>An Essence Seed of very pure Wood element Qi, converts Potential into Qi and Vitality </Desc>
+		<MaxStack>0</MaxStack>
+		<Duration>-1</Duration>
+		<Display>0</Display>
+		<BaseFive>0.5,0.5,0.5,0.5,0.5</BaseFive>
+		<Properties>
+			<li Name="NpcLingMaxValue" AddP="0.15"/>
+			<li Name="NutritionToJingYuanK" AddV="2"/>
+			<li Name="NutritionToJingYuanK" AddP="0.2"/>
+			<li Name="NutritionWaterAutoRecover" AddV="1"/>
+			<li Name="MaxAge" AddV="250"/>
+			<li Name="PotentialOfBasepracticeAddValue" AddV="-0.5"/>
+			<li Name="AbilityLvAddV" AddV="-30"/>
+		</Properties>
+		<Skills>
+			<li Name="Barrier" LevelOver="2"/><!-- 护体 -->
+			<li Name="Zhen" LevelOver="2"/>	
+		</Skills>
+	</Modifier>	
+
+	<Modifier Name="Rith_YangEss" Type="Normal">
+		<DisplayName>Yang Flame Essence Seed</DisplayName>
+		<Desc>An Essence Seed of very pure Fire element Qi, Converts potential and metabolism into Base Qi and Social Aspects and  </Desc>
+		<MaxStack>0</MaxStack>
+		<Duration>-1</Duration>
+		<Display>0</Display>
+		<BaseFive>0.5,0.5,0.5,0.5,0.5</BaseFive>
+		<Properties>
+			<li Name="NpcLingMaxValue" BAddV="250"/>
+			<li Name="NutritionToJingYuanK" AddV="0.01"/>
+			<li Name="NutritionToJingYuanK" AddP="0.5"/>
+			<li Name="NutritionWaterAutoRecover" AddV="-0.5"/>
+			<li Name="PotentialOfBasepracticeAddValue" AddV="-0.5"/>
+			<li Name="MaxAge" AddV="-100"/>
+			<li Name="AbilityLvAddV" AddV="-30"/>
+		</Properties>
+		<Skills>
+			<li Name="Fight" LevelOver="2"/>
+			<li Name="SocialContact" LevelOver="5"/>	
+		</Skills>
+	</Modifier>	
+
+</List></ModifierDefs>

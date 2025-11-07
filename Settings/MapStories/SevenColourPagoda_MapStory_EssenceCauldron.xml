@@ -1,0 +1,253 @@
+<Stories><List>	
+
+<!--Scripts for stuff from Soul cauldron-->
+
+	<Story Name="Story_Item_EssenceGeode" Parent="BaseFillingStory">
+		<DisplayName>Essence Geode</DisplayName>
+		<Desc>An Essence Geode, refined through the Myriad Essence Cauldron it may contain treasures of the earth</Desc>
+		<Kind>None</Kind>
+		<ItemCache2>  <!--rare essence materials-->
+				<li>
+					<ThingDef>Item_JadeEssence</ThingDef>
+					<Count>2</Count>
+					<Rate>0.4</Rate>
+				</li> 
+				<li>
+					<ThingDef>Item_JadeEssence</ThingDef>
+					<Count>3</Count>
+					<Rate>0.2</Rate>
+				</li> 
+				<li>
+					<ThingDef>Item_JadeEssence</ThingDef>
+					<Count>4</Count>
+					<Rate>0.1</Rate>
+				</li> 
+		</ItemCache2>
+		<ItemCache3>
+				<li>
+					<ThingDef>Item_EarthEssence</ThingDef>
+					<Count>1</Count>
+					<Rate>0.25</Rate>
+				</li> 
+				<li>
+					<ThingDef>Item_TuEssence</ThingDef>
+					<Count>1</Count>
+					<Rate>0.1</Rate>
+				</li> 
+				<li>
+					<ThingDef>Item_ShiftingVoidCrystal</ThingDef>
+					<Count>1</Count>
+					<Rate>0.025</Rate>
+				</li> 
+
+				<li>
+					<ThingDef>Item_EarthCoreEmbryo</ThingDef>
+					<Count>1</Count>
+					<Rate>0.0025</Rate>
+				</li> 
+		</ItemCache3>
+		<Selections>
+			<li>
+			<Display>Examine</Display>
+				<DisplayCondition>
+					<![CDATA[	
+					me:GetGLevel() == 0 
+					]]>
+				</DisplayCondition>
+				<OKResult>
+					<![CDATA[	
+						me:AddMsg(XT("[NAME] examines the Essence Geode. It's very pretty but they cant do anything to it and it doesnt react to them at all"));
+					]]>
+				</OKResult>         
+			</li>           
+
+			<li>
+			<Display>Refine</Display>
+				<DisplayCondition>
+					<![CDATA[	
+					me:GetGLevel() >= 1
+					]]>
+				</DisplayCondition>
+				<OKResult>
+				<![CDATA[
+				local nR = me:RandomInt(1, 16) 
+				if nR <= 11 then
+					me:AddMsg(XT("[NAME] uses their QI to refine the Geode. While they try their best, it merely transforms into a bunch of Jade Essence."));
+					me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+				elseif nR >= 12 and nR <= 14  then
+					me:AddMsg(XT("[NAME] uses their Qi to refine the Geode. Their control over the volatile material is good and It transforms into a bunch of Jade Essence and something rarer!."));
+					me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					me:DropAwardItemFromCache(story.ItemCache3, 1, 1);
+					me:DropAwardItem("Item_SpiritJadeEmbryo", 1);		
+				elseif nR <= 15 then
+					me:AddMsg(XT("[NAME] uses their Qi to refine the Geode. Their control over the volatile material is excellent and it transforms into two earthly treasures"));
+					me:DropAwardItemFromCache(story.ItemCache3, 1, 1);
+					me:DropAwardItemFromCache(story.ItemCache3, 1, 1);
+					me:DropAwardItem("Item_SpiritJadeEmbryo", 1);	
+				else
+					me:AddMsg("[NAME] Refined the Geode but the thread of Qi, while their control was good it seems the jade was lacking something and the Qi at its core simply became a piece of Jade Essence");	
+					me:DropAwardItem("Item_JadeEssence", 1);
+				end
+				story:RemoveBindItem();
+				]]>
+				</OKResult>         
+			</li>   
+			<li>
+			<Display>Dont refine the Essence Geode</Display>
+				<DisplayCondition>
+					<![CDATA[	
+					me:GetGLevel() >= 1
+					]]>
+				</DisplayCondition>
+				<OKResult>
+					<![CDATA[
+					 me:AddMsg(XT("[NAME] Decides not to refine this piece of Essence Geode."));
+					]]>              
+				</OKResult>         
+			</li>   
+		</Selections>
+	</Story>
+
+<!--Stellar Metal-->
+
+    <!--	<Story Name="Story_StellarMetal" Parent="BaseFillingStory">
+		<DisplayName>Stellar Metal</DisplayName>
+		<Desc>A piece of 'rock' that is rumoured to have its origins in the nuclei of dying stars, yet also contains the terribe cold of the starless void...</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li>
+				<Display>Examine</Display>
+				<DisplayCondition>
+					<![CDATA[	
+					me:GetGLevel() == 0 and me:GetFlag(701) == 0
+					]]>
+				</DisplayCondition>
+				<OKResult>
+					<![CDATA[	
+						me:AddMsg(XT("As [NAME] examines the Star Metal, they feel their affinity  "));
+						me:AddModifier("HotStory_MedicineLv");
+						me:AddModifier("HotStory_MiningLv");
+						me:AddModifier("HotStory_ManualLv");
+						me:SetFlag(701, 1);
+					]]>
+				</OKResult>         
+            </li>              
+			<li>
+				<Display>Refine</Display>
+				<OKResult>
+				<![CDATA[	
+				local nR = me:RandomInt(1, 6) 
+				if nR == 1 then
+					me:AddMsg(XT("As [NAME] Randomly breaks appart the aglomeration a shimmering viscous liquid seeps out, it gives them a creepy feeling as they collect it"));
+					me:DropAwardItem("Item_SoulCrystalYou", 1);
+				elseif nR == 2 then
+					me:AddMsg(XT("As [NAME] Decisively breaks appart the aglomeration a smooth elegant shard catches their attention, the light within it calms their nerves"));
+					me:DropAwardItem("Item_SoulCrystalNing", 1);	
+				elseif nR == 3 then
+					me:AddMsg(XT("As [NAME] Carefully splits appart the aglomeration a sparkling robust crystal catches their eye, they involuntarily laugh out loud"));
+					me:DropAwardItem("Item_SoulCrystalLing", 1);
+				else
+					me:AddMsg("[NAME] Broke open the Agglomeration but it was just reflected light.");	
+				end
+				story:RemoveBindItem();
+				]]>		
+				</OKResult>
+			</li>
+		</Selections>
+	</Story> -->
+	
+<!--Dragonbone Jade-->
+
+	<!--	<Story Name="Story_DragonboneJade" Parent="BaseFillingStory">
+		<DisplayName>Dragonbone Jade</DisplayName>
+		<Desc>A crystallisation of refined soul essence, there is something glittering within, break it open?</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li>
+				<Display>Examine</Display>
+				<OKResult>
+				<![CDATA[	
+				local nR = me:RandomInt(1, 6) 
+				if nR == 1 then
+					me:AddMsg(XT("As [NAME] Randomly breaks appart the aglomeration a shimmering viscous liquid seeps out, it gives them a creepy feeling as they collect it"));
+					me:DropAwardItem("Item_SoulCrystalYou", 1);
+				elseif nR == 2 then
+					me:AddMsg(XT("As [NAME] Decisively breaks appart the aglomeration a smooth elegant shard catches their attention, the light within it calms their nerves"));
+					me:DropAwardItem("Item_SoulCrystalNing", 1);	
+				elseif nR == 3 then
+					me:AddMsg(XT("As [NAME] Carefully splits appart the aglomeration a sparkling robust crystal catches their eye, they involuntarily laugh out loud"));
+					me:DropAwardItem("Item_SoulCrystalLing", 1);
+				else
+					me:AddMsg("[NAME] Broke open the Agglomeration but it was just reflected light.");	
+				end
+				story:RemoveBindItem();
+				]]>		
+				</OKResult>
+			</li>
+		</Selections>
+	</Story> -->
+
+<!--Immortal Earth-->
+
+    <!--	<Story Name="Story_ImmortalEarth" Parent="BaseFillingStory">
+		<DisplayName>Immortal Earth</DisplayName>
+		<Desc>A sealed jar that contains fertile soil from an Immortal Realm, its nascent spirituality is beyond anything you have ever seen</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li>
+				<Display>Examine</Display>
+				<OKResult>
+				<![CDATA[	
+				local nR = me:RandomInt(1, 6) 
+				if nR == 1 then
+					me:AddMsg(XT("As [NAME] Randomly breaks appart the aglomeration a shimmering viscous liquid seeps out, it gives them a creepy feeling as they collect it"));
+					me:DropAwardItem("Item_SoulCrystalYou", 1);
+				elseif nR == 2 then
+					me:AddMsg(XT("As [NAME] Decisively breaks appart the aglomeration a smooth elegant shard catches their attention, the light within it calms their nerves"));
+					me:DropAwardItem("Item_SoulCrystalNing", 1);	
+				elseif nR == 3 then
+					me:AddMsg(XT("As [NAME] Carefully splits appart the aglomeration a sparkling robust crystal catches their eye, they involuntarily laugh out loud"));
+					me:DropAwardItem("Item_SoulCrystalLing", 1);
+				else
+					me:AddMsg("[NAME] Broke open the Agglomeration but it was just reflected light.");	
+				end
+				story:RemoveBindItem();
+				]]>		
+				</OKResult>
+			</li>
+		</Selections>
+	</Story> -->
+
+<!--EarthCore-->
+
+    <!-- <Story Name="Story_EarthCore" Parent="BaseFillingStory">
+		<DisplayName>Earthcore</DisplayName>
+		<Desc>Condensed from the primal potentia deep within a realmplane, EarthCore embodies the primal balance of fundamental forces deep beneath the surface...</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li>
+				<Display>Examine</Display>
+				<OKResult>
+				<![CDATA[	
+				local nR = me:RandomInt(1, 6) 
+				if nR == 1 then
+					me:AddMsg(XT("As [NAME] Randomly breaks appart the aglomeration a shimmering viscous liquid seeps out, it gives them a creepy feeling as they collect it"));
+					me:DropAwardItem("Item_SoulCrystalYou", 1);
+				elseif nR == 2 then
+					me:AddMsg(XT("As [NAME] Decisively breaks appart the aglomeration a smooth elegant shard catches their attention, the light within it calms their nerves"));
+					me:DropAwardItem("Item_SoulCrystalNing", 1);	
+				elseif nR == 3 then
+					me:AddMsg(XT("As [NAME] Carefully splits appart the aglomeration a sparkling robust crystal catches their eye, they involuntarily laugh out loud"));
+					me:DropAwardItem("Item_SoulCrystalLing", 1);
+				else
+					me:AddMsg("[NAME] Broke open the Agglomeration but it was just reflected light.");	
+				end
+				story:RemoveBindItem();
+				]]>		
+				</OKResult>
+			</li>
+		</Selections>
+	</Story> -->
+
+    
+</List></Stories>

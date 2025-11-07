@@ -1,0 +1,128 @@
+<ThingDefs><List>
+
+<!--Bundle of Auspicious Materials: Item crafted from 7 coloured pagoda to obtain certain items-->
+
+	<ThingDef Type="Item" Name="Item_AuspResBundle" Parent="MaterialBase">
+		<ThingName>Bundle of Auspicious Materials</ThingName>
+		<Desc>A Bundle of Resources appraised by the 7 Colour Pagoda. \n[size=10][color=#D06508] Opening it will yield random qi gathering resources... and sometimes more![/color][/size]</Desc>	
+		<TexPath>Spr\Object\Items\Item_AuspResBundle01.png</TexPath>
+		<MaxStack>1</MaxStack>
+		<Beauty>6</Beauty>	
+		<Rate>4</Rate>
+		<ElementKind>None</ElementKind>
+		<Flammability>0</Flammability>
+		<Item Lable="Other">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>匣</FabaoSuffix>
+			<BeMade>
+				<WorkToMake>650</WorkToMake>
+				<CostItems>
+					<Item name = "Item_Wood" count = "5"/>
+					<Item name = "Item_BrownRock" count = "5"/>
+					<Item name = "Item_IronRock" count = "5"/>
+					<Item name = "Item_SilverRock" count = "5"/>
+					<Item name = "Item_CopperRock" count = "5"/>
+				</CostItems>
+			</BeMade>			
+		</Item>
+		<StoryBnts>
+			<li Name="Open" Desc="Open the Resource Package" Story="Story_Item_AuspResBundle" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.05</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_7ColourScroll" Parent="MaterialBase">
+		<ThingName>7 Colour Scroll</ThingName>
+		<Desc>A Mysterious Scroll produced by the 7 Colour Pagoda. \n [size=10][color=#D06508]These Scrolls are Infamous throughout the Immortal Realms...[/color][/size] </Desc>	
+		<TexPath>Spr\Object\Items\Item_7ColorScroll.png</TexPath>
+		<MaxStack>1</MaxStack>
+		<Beauty>12</Beauty>	
+		<Rate>12</Rate>
+		<ElementKind>None</ElementKind>
+		<Flammability>0</Flammability>
+		<Item Lable="Other">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>匣</FabaoSuffix>
+			<BeMade>
+				<WorkToMake>100</WorkToMake>
+				<CostItems>
+					<Item name = "Item_QiEnrichInk" count = "5"/>
+					<Item name = "Item_SpellPaperLv3" count = "5"/>
+					<Item name = "Item_ShiftingVoidCrystal" count = "1"/>
+					<Item name = "Item_ImmortalJadeSlip_Blank" count = "1"/>
+				</CostItems>
+			</BeMade>			
+		</Item>
+		<StoryBnts>
+			<li Name="Open" Desc="Open the Scroll" Appoint="3" Story="Story_7ColourScroll" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+	</ThingDef>	
+
+	<ThingDef Type="Item" Name="Item_FormationCompendiumRare" Parent="MaterialBase">
+		<ThingName>Formation Compendium</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\Item_FormArrayJadeSlip1.png</TexPath>
+		<Desc>A Jade Slip containing a Compendium of Famous formations from your Realm, a brief skim suggests that most of the famous sects are represented. \n [size=10][color=#D06508]Xianxian Formation. \n Beidou Zhenwu Slayer. \n Heaven and Earth Five-Party Immortal Array. \n Nine Royal Fulong Formation. \n True Phoenix Feather Sword Array. \n Yin and yang array. \n Sanyin Sanjue. \n Zhu Tian Liu Yu Ceremony General Map. \n Eight Gates Sky Slayer Map. \n Congenital Otsuki God Map. \n Map of Guifeng in Wufeng Town. [/color][/size] </Desc>	
+		<Beauty>12</Beauty>	
+		<Rate>12</Rate>
+		<ElementKind>None</ElementKind>
+		<Flammability>0</Flammability>
+		<Item Lable="Other">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>册,书,简,卷</FabaoSuffix>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Soft1</li>
+				<li>GreatThing_Attack</li>
+				</PhysicalLables>
+			<BeMade>
+				<WorkToMake>100</WorkToMake>
+				<CostItems>
+					<Item name = "Item_QiEnrichInk" count = "5"/>
+					<Item name = "Item_7ColourScroll" count = "3"/>
+					<Item name = "Item_ImmortalJadeSlip_Blank" count = "1"/>
+					<Item name = "Item_OriginGateArrayCore" count = "1"/>
+				</CostItems>
+			</BeMade>			
+		</Item>
+		<StoryBnts>
+			<li Name="Read" Desc="Read the Jade Slip" Appoint="3" Story="Story_7ColorFormationTome" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_CultivationCompendiumRare" Parent="MaterialBase">
+		<ThingName>Cultivation Compendium</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\Item_CultLawJadeSlip1.png</TexPath>
+		<Desc>A Jade Slip containing a compendium of famous Cultivation Laws from your Realm. \n [size=10][color=#D06508]Myriad Treasures Dharma. \n 7 Slaughtering Swords. \n Jade Purity. \n Supreme Emotion Severing. \n 9 Turns Golden Elixir. \n Yin and yang array. \n Heaven Stealing. \n Five Primordial Symbols Manual.[/color][/size] </Desc>	
+		<Beauty>12</Beauty>	
+		<Rate>12</Rate>
+		<ElementKind>None</ElementKind>
+		<Flammability>0</Flammability>
+		<Item Lable="Other">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>册,书,简,卷</FabaoSuffix>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Soft1</li>
+				<li>GreatThing_Attack</li>
+			</PhysicalLables>
+			<BeMade>
+				<WorkToMake>100</WorkToMake>
+				<CostItems>
+					<Item name = "Item_QiEnrichInk" count = "5"/>
+					<Item name = "Item_7ColourScroll" count = "3"/>
+					<Item name = "Item_ImmortalJadeSlip_Blank" count = "1"/>
+					<Item name = "Item_8ThunderArrayCore" count = "1"/>
+				</CostItems>
+			</BeMade>			
+		</Item>
+		<StoryBnts>
+			<li Name="Read" Desc="Read the Jade Slip" Appoint="3" Story="Story_7ColorCultivationTome" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+	</ThingDef>
+
+</List></ThingDefs>

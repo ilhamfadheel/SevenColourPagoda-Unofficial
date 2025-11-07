@@ -1,0 +1,582 @@
+<ThingDefs><List>
+
+<!-- General items-->
+
+<!-- Reiki Water, should be the same one Farming Fa Uses, for convenience-->
+
+	<ThingDef Type="Item" Name="Item_LingQiShuiYC" Parent="DrugBase">
+		<ThingName>Reiki Water</ThingName>
+		<TexPath>res\Sprs\object\object_AbucketOfWater</TexPath>	
+		<Desc>Water, left to steep with crushed spiritstones, to activate the qi contained within it. Drinking it will restore spent Qi </Desc>
+		<Rate>6</Rate>
+		<Beauty>6</Beauty>
+		<MaxStack>9999</MaxStack>
+		<ElementKind>Shui</ElementKind>
+		<Item Lable="Drug">
+			<FabaoSuffix>水</FabaoSuffix>
+			<BeMaterial>
+					<NamePrefix></NamePrefix>
+					<CostMultiplier>1</CostMultiplier>
+			</BeMaterial>
+			<PhysicalLables>
+				<li>Liquid</li>
+			</PhysicalLables>
+			<BeMade>
+				<WorkToMake>10</WorkToMake>
+					<CostItems>
+						<Item name = "Item_Water" count = "10"/>
+						<Item name = "Item_LingStone" count = "5"/>
+					</CostItems>
+			</BeMade>
+			<Elixir>
+				<Ling>5000</Ling>
+				<Modifier>Dan_LingQiShuiYC</Modifier>
+			</Elixir>		
+			<Food>
+				<EatDirectable>1</EatDirectable>
+				<Water>50</Water>
+			</Food>
+			<Rot>
+				<RotSpeed>0.005</RotSpeed>
+				<DaysToRotStart>0</DaysToRotStart>
+				<TempMin>0</TempMin>
+				<LingMax>0</LingMax>
+			</Rot>
+		</Item>
+		<Light>
+			<Value>30</Value>
+			<Failing>0.6</Failing>
+			<FailRadius>1</FailRadius>
+			<Radius>2</Radius>
+			<Color>358BA7FF</Color>
+		</Light>
+	</ThingDef>
+
+<!-- Immortal Stone: Currency Grade above Spirit Crystals-->
+
+	<ThingDef Type="Item" Name="Item_ImmortalLingStone" Parent="RockBase">
+		<TexPath>Spr\Object\Items\ImmortalStone1.png</TexPath>
+		<ThingName>Immortal Stone</ThingName>	
+		<Desc>The basic currency of many immortal realms. \n[size=10][color=#D06508]They do find their way to lower realms occasionally...[/color][/size]</Desc>
+		<MaxStack>100</MaxStack>
+		<Rate>9</Rate>
+		<Beauty>14</Beauty>
+		<NoElementKind>1</NoElementKind>
+		<ElementKind>None</ElementKind>
+		<Item Lable="LingStone">
+			<Prices>
+				<TalkType>2</TalkType>
+				<BaseCount>1</BaseCount>
+				<li PriceTag="School">
+					<BuyPrice Value="10000"/>
+					<SalePrice Value="10000" />
+					<Fix>1</Fix>
+				</li>
+				<li PriceTag="Trade">
+					<BuyPrice Value="10000" />
+					<SalePrice Value="10000" />
+					<Fix>1</Fix>
+				</li>
+				<li PriceTag="Auction">
+					<BuyPrice Value="10000" />
+					<SalePrice Value="10000" />
+					<Fix>1</Fix>
+				</li>
+			</Prices>
+			<PhysicalLables>
+				<li>Heavy1</li>
+				<li>Hard2</li>
+				<li>Smooth1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<NamePrefix>Immortal</NamePrefix>
+				<CostMultiplier>1</CostMultiplier>
+				
+				<RateWhenBeMain>12</RateWhenBeMain>
+				<WorkSpeedCoefficientWhenBeMain>3</WorkSpeedCoefficientWhenBeMain>
+			
+				<BeautyWhenBeMain>12</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>0</ElementPowerWhenBeMain>
+			</BeMaterial>
+			<Elixir>
+				<DiscipleOnly>1</DiscipleOnly>
+				<Ling>200000</Ling>
+				<Modifier>Dan_ImmortalLingStone</Modifier>
+			</Elixir>
+		</Item>
+		<Ling>
+			<AddionLing>0</AddionLing>
+			<AddionRadius>1</AddionRadius>
+			<AddionFailing>1</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0</Attenuation>
+			<Absorption>0</Absorption>
+			<Accommodate>0</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>None</Kind>
+			<Value>0</Value>         
+			<Radius>1</Radius>
+			<Failing>0</Failing>
+			<FailRadius>0</FailRadius>
+		</Element>
+		<Light>
+			<Value>90</Value>
+			<Failing>0.6</Failing>
+			<FailRadius>1</FailRadius>
+			<Radius>2</Radius>
+			<Color>358BA7FF</Color>
+		</Light>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.0355</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_ImmortalLingCrystal" Parent="RockBase">
+		<TexPath>Spr\Object\Items\ImmortalCrystal1.png</TexPath>
+		<ThingName>Immortal Crystal</ThingName>	
+		<Desc>An Immortal Crystal, premier currency of the monolithic existances of the Immortal Realms. While you might be able to refine Immortal Stones with the right equipment, there is no way you could possible make one of these in a lower realm \n[size=10][color=#D06508]Whenever these crystals appear in the lower realms, and word gets out, trouble. always. follows. [/color][/size] </Desc>
+		<MaxStack>100</MaxStack>
+		<Rate>12</Rate>
+		<Beauty>16</Beauty>
+		<NoElementKind>1</NoElementKind>
+		<ElementKind>None</ElementKind>
+		<Item Lable="LingStone">
+			<Prices>
+				<TalkType>2</TalkType>
+				<BaseCount>1</BaseCount>
+				<li PriceTag="School">
+					<BuyPrice Value="100000"/>
+					<SalePrice Value="100000" />
+					<Fix>1</Fix>
+				</li>
+				<li PriceTag="Trade">
+					<BuyPrice Value="100000" />
+					<SalePrice Value="100000" />
+					<Fix>1</Fix>
+				</li>
+				<li PriceTag="Auction">
+					<BuyPrice Value="100000" />
+					<SalePrice Value="100000" />
+					<Fix>1</Fix>
+				</li>
+			</Prices>
+			<PhysicalLables>
+				<li>Heavy1</li>
+				<li>Hard2</li>
+				<li>Smooth2</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMaterial>
+					<NamePrefix>Great Immortal</NamePrefix>
+					<CostMultiplier>5</CostMultiplier>
+					
+					<RateWhenBeMain>13</RateWhenBeMain>
+					<WorkSpeedCoefficientWhenBeMain>3</WorkSpeedCoefficientWhenBeMain>
+				
+					<BeautyWhenBeMain>20</BeautyWhenBeMain>
+					<ElementPowerWhenBeMain>0</ElementPowerWhenBeMain>
+			</BeMaterial>
+			<Elixir>
+				<DiscipleOnly>1</DiscipleOnly>
+				<Ling>2000000</Ling>
+				<Modifier>Dan_ImmortalLingCrystal</Modifier>
+			</Elixir>
+		</Item>
+		<Ling>
+			<AddionLing>0</AddionLing>
+			<AddionRadius>1</AddionRadius>
+			<AddionFailing>1</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0</Attenuation>
+			<Absorption>0</Absorption>
+			<Accommodate>0</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>None</Kind>
+			<Value>0</Value>         
+			<Radius>1</Radius>
+			<Failing>0</Failing>
+			<FailRadius>0</FailRadius>
+		</Element>
+		
+		<Light>
+			<Value>90</Value>
+			<Failing>0.6</Failing>
+			<FailRadius>1</FailRadius>
+			<Radius>2</Radius>
+			<Color>358BA7FF</Color>
+		</Light>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.0155</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+<!--Essence Geode: Can occur naturally, or be synthesised through the Essence Cauldron, may contain rare treasures of the earth if broken open-->
+
+	<ThingDef Type="Item" Name="Item_EssenceGeode" Parent="RockBase">
+		<ThingName>Essence Geode</ThingName>
+		<TexPath>Spr\Object\Items\EssenceGeode.png</TexPath>
+		<Desc>An Essence Geode formed by the condensing of Jade Essence. It is said it has both cultivation and refining properties. \n[size=10][color=#D06508]Gathers Earth Qi. \n May be examined to give a rare resource.[/color][/size]</Desc>
+		<MaxStack>1</MaxStack>
+		<Rate>8</Rate>
+		<Beauty>10</Beauty>
+		<ElementKind>Tu</ElementKind>
+		<Item>
+			<NotFengshuiItem>0</NotFengshuiItem>
+			<PhysicalLables>
+			<li>Heavy1</li>
+			<li>Hard2</li>
+			<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<!-- <BeMade>
+				<WorkToMake>100</WorkToMake>
+				<CostItems>
+					<Item name = "Item_LingQiShuiYC" count = "5"/>
+					<Item name = "Item_JadeEssence" count = "1"/>
+					<Item name = "Item_MonsterBlood" count = "1"/>
+					<Item name = "Item_LingCrystal" count = "1"/>
+				</CostItems>
+			</BeMade> -->
+		</Item>
+		<StoryBnts>
+			<li Name="Refine" Desc="Refine the Essence Geode" Appoint="3" Story="Story_Item_EssenceGeode" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+		<Ling>
+			<AddionLing>40</AddionLing>
+			<AddionRadius>4</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Tu</Kind>
+			<Value>6</Value>         
+			<Radius>3</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<ProduceMode>
+			<WorldDrop>2</WorldDrop>
+			<DropRate>0.225</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+<!-- Parasol Seedling: Item that functions as the base to make the Parasol Tree Wood wonder-->
+
+	<ThingDef Type="Item" Name="Item_ParasolTreeSeedling" Parent="MaterialBase">
+		<TexPath>Spr\Object\Items\ParasolTreeSeedling.png</TexPath>
+		<ThingName>Parasol Seedling</ThingName>	
+		<Desc>A Potted Seedling of a Parasol Tree, grown from a Life Embryo nested in Parasol Wood</Desc>
+		<MaxStack>100</MaxStack>
+		<Rate>9</Rate>
+		<Beauty>20</Beauty>
+		<ElementKind>Mu</ElementKind>
+			<Item>
+				<NotFengshuiItem>0</NotFengshuiItem>
+				<PhysicalLables>
+					<li>Light1</li>
+					<li>Hard1</li>
+				</PhysicalLables>
+				<BeMade>
+					<WorkToMake>50</WorkToMake>
+						<CostItems>
+							<Item name = "Item_LifeWoodEmbryo" count = "1"/>
+							<Item name = "Item_ParasolWood" count = "4"/>
+							<Item name = "Item_MonsterBlood" count = "4"/>
+							<Item name = "Item_OriginShard" count = "4"/>
+						</CostItems>
+					</BeMade>			
+			</Item>
+		<Ling>
+			<AddionLing>75</AddionLing>
+			<AddionRadius>4</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Mu</Kind>
+			<Value>9</Value>         
+			<Radius>2</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.0355</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+<!-- JadeHeaven Plant: Item that functions as the base to make the Earthcore Tree wonder-->
+
+	<ThingDef Type="Item" Name="Item_JadeHeavenSeedling" Parent="MaterialBase">
+		<TexPath>Spr\Object\Items\JadeHeavenSeedling.png</TexPath>
+		<ThingName>Jade Heaven Seedling</ThingName>	
+		<Desc>A Potted Seedling of a Jade Heaven Plant, grown from a Life Embryo nested in Earthmother Juice</Desc>
+		<MaxStack>100</MaxStack>
+		<Rate>9</Rate>
+		<Beauty>20</Beauty>
+		<ElementKind>Tu</ElementKind>
+		<Item>
+			<NotFengshuiItem>0</NotFengshuiItem>
+			<PhysicalLables>
+				<li>GreatThing_Ling</li>
+				<li>Light1</li>
+				<li>Hard1</li>
+			</PhysicalLables>
+		</Item>
+		<Ling>
+			<AddionLing>75</AddionLing>
+			<AddionRadius>4</AddionRadius>
+			<AddionFailing>0.8</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.03</Attenuation>
+			<Absorption>0.4</Absorption>
+			<Accommodate>18</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Tu</Kind>
+			<Value>9</Value>         
+			<Radius>2</Radius>
+			<Failing>1</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.0355</DropRate>
+		</ProduceMode>
+	</ThingDef>	
+
+<!--Jar of Immortal Earth: Rare drop from 7 colour scroll-->
+
+	<ThingDef Type="Item" Name="Item_JarImmortalEarth" Parent="MaterialBase">
+		<ThingName>Jar of Immortal Earth</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\JarImmortalEarth.png</TexPath>
+		<Desc>A sealed jar that contains fertile soil from an Immortal Realm, its nascent spirituality is beyond anything you have ever seen. \n[size=10][color=#D06508] Eating dirt, even Immortal dirt, ESPECIALLY Immortal Dirt it bad! but it may have other uses...[/color][/size]</Desc>	
+		<Beauty>16</Beauty>	
+		<Rate>12</Rate>
+		<ElementKind>Mu</ElementKind>
+		<Flammability>-1</Flammability>
+		<Item Lable="Other">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+			<PhysicalLables>
+				<li>Soft1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+				<BeautyWhenBeMain>9</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>16</ElementPowerWhenBeMain>
+				<LingNumberRate>0.45</LingNumberRate>
+			</BeMaterial>			
+		</Item>
+		<!--<StoryBnts>
+			<li Name="Investigate" Desc="Examine the Immortal Earth" Appoint="3" Story="Story_ImmortalEarth" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>-->
+		<Ling>
+			<AddionLing>100</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Mu</Kind>
+			<Value>15</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.03</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+<!--Dragonbone jade: rare drop from 7 colour scroll-->
+
+	<ThingDef Type="Item" Name="Item_DragonBoneJade" Parent="MaterialBase">
+		<ThingName>Dragonbone Jade</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\DragonboneJade.png</TexPath>
+		<Desc>Fossilised bone of a primordial Dragon, Geomantic forces have acted upon it to transform it into Jadite. \n[size=10][color=#D06508] Consuming it is probably a bad idea.. but a closer examination of such a rare object might bring benifits[/color][/size]</Desc>	
+		<Beauty>16</Beauty>	
+		<Rate>12</Rate>
+		<ElementKind>Tu</ElementKind>
+		<Flammability>-1</Flammability>
+		<Item Lable="Bone">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+			<PhysicalLables>
+				<li>Smooth1</li>
+				<li>Hard2</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+				<BeautyWhenBeMain>9</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>12</ElementPowerWhenBeMain>
+				<LingNumberRate>0.45</LingNumberRate>
+			</BeMaterial>				
+		</Item>
+		<!--<StoryBnts>
+			<li Name="Examine" Desc="Examine the Jade" Appoint="3" Story="Story_DragonboneJade" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>-->
+		<Ling>
+			<AddionLing>100</AddionLing>
+			<AddionRadius>2</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Tu</Kind>
+			<Value>10</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.03</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+<!-- Legendary Embryos: Rare drop from 7 colour scroll-->
+
+	<ThingDef Type="Item" Name="Item_StellarMetalEmbryo" Parent="RockBase">
+		<ThingName>Stellar Embryo</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\StellarMetalEmbryo.png</TexPath>
+		<FabaoTexPath>res\Sprs\object_zhengfatianxia\object_JHjian01</FabaoTexPath>	
+		<Desc>A piece of 'rock' that is rumoured to have its origins in the nuclei of dying stars, yet also contains the terribe cold of the starless void...\n[size=10][color=#D06508] Sometimes such shards can have unusual effects when closely examined. \n May be turned into a Treasure.[/color][/size]</Desc>	
+		<Beauty>12</Beauty>	
+		<Rate>9</Rate>
+		<ElementKind>Jin</ElementKind>
+		<Flammability>-1</Flammability>
+		<Item Lable="Metal" Kind="Equipment">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+			<PhysicalLables>
+				<li>GreatThing_Ling</li>
+				<li>Heavy2</li>
+				<li>Hard2</li>
+				<li>HighDensity2</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+				<RateWhenBeMain>12</RateWhenBeMain>
+				<BeautyWhenBeMain>12</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>12</ElementPowerWhenBeMain>
+				<LingNumberRate>0.45</LingNumberRate>
+			</BeMaterial>
+			<Fabao>
+				<ActiveCondition>
+					<Condition eventid = "KillCount" des = "Kill 25 creatures carrying the Embryo" needcount = "25" />
+				</ActiveCondition>
+				<SpecialAbility>
+					 <Ability Kind="AtkRateDamageAddp" fParam1="1" fParam2="1" nParam1="0" sParam1="Mu" Desc="100% increased damage against Wood Target"/>
+					 <Ability Kind="AtkRateDamageAddp" fParam1="1" fParam2="0.3" nParam1="1" nParam2="1" Desc="When attacking the enemy's body, it deals 30% additional damage to the target's current Aura."/>
+				</SpecialAbility>
+			</Fabao>	
+		</Item>
+		<!--<StoryBnts>
+			<li Name="Examine" Desc="Examine the Mysterious Metal" Appoint="3" Story="Story_StellarMetal" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>-->
+		<Ling>
+			<AddionLing>60</AddionLing>
+			<AddionRadius>4</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Jin</Kind>
+			<Value>10</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.02</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_EarthCoreEmbryo" Parent="RockBase">
+		<ThingName>EarthCore Embryo</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\EarthCoreEmbryo.png</TexPath>
+		<Desc>Condensed from the primal potentia deep within a realmplane, EarthCore embodies the primal balance of fundamental forces deep beneath the surface...\n[size=10][color=#D06508] while its probably inadvisable to consume directly, earthcore may profive unusual benifits if examined closely.[/color][/size]</Desc>	
+		<Beauty>12</Beauty>	
+		<Rate>9</Rate>
+		<ElementKind>Tu</ElementKind>
+		<Flammability>-1</Flammability>
+		<Item Lable="Rock">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+			<PhysicalLables>
+				<li>GreatThing_Ling</li>
+				<li>Heavy2</li>
+				<li>Hard1</li>
+				<li>HighDensity3</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+				<BeautyWhenBeMain>9</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>12</ElementPowerWhenBeMain>
+				<LingNumberRate>0.45</LingNumberRate>
+			</BeMaterial>			
+		</Item>
+		<!--<StoryBnts>
+			<li Name="Examine" Desc="Examine the EarthCore Embryo" Appoint="3" Story="Story_EarthCore" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>-->
+		<Ling>
+			<AddionLing>60</AddionLing>
+			<AddionRadius>4</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Tu</Kind>
+			<Value>10</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.02</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+<!--Add more here-->
+
+</List></ThingDefs>

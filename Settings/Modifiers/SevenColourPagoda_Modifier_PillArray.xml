@@ -1,0 +1,97 @@
+<ModifierDefs><List>
+
+	<Modifier Name="Rith_5ElementEssence" Type="Normal">
+		<DisplayName>Essence of 5 Elements</DisplayName>
+		<Desc>Refined from 5 different elemental spirtual trees, Boosts practice speed for 5 days if consumed</Desc>
+		<MaxStack>1</MaxStack>
+		<Duration>3000</Duration>
+		<Display>1</Display>
+		<Properties>
+			<li Name="DeepPracticeSpeedSpecialCoefficient" AddP="0.4"/>
+		</Properties>
+	</Modifier>	
+
+	<Modifier Name="Rith_EssGather28" Type="Normal">
+		<DisplayName>Devouring Dragon Pill</DisplayName>
+		<Desc>Greatly boosts Essence refinement rate, Increase practice speed, remove hunger and fatigue</Desc>
+		<MaxStack>1</MaxStack>
+		<Duration>16800</Duration>
+		<Display>1</Display>
+		<Properties>
+			<li Name="NutritionToJingYuanK" AddV="0.01"/>
+			<li Name="NutritionToJingYuanK" AddP="0.25"/>
+			<li Name="DeepPracticeSpeedSpecialCoefficient" AddP="0.3"/>
+			<li Name="NutritionConsumeConstant" AddP="-1"/>
+			<li Name="FatigueConsumeConstant" AddP="-1"/>
+		</Properties>
+	</Modifier>
+
+    <Modifier Name="Rith_QiAt1" Type="Normal">
+		<DisplayName>Meridian Forming Pill</DisplayName>
+		<Desc>Opens the meridians, Greatly improving Qi Attunement</Desc>
+		<MaxStack>0</MaxStack>
+		<Duration>-1</Duration>
+		<Display>0</Display>
+		<Skills>
+			<li Name="Qi" LevelOver="5"/>
+		</Skills>
+		<Properties>
+			<li Name="MaxAge" AddV="50"/>
+		</Properties>
+	</Modifier>	
+
+	<Modifier Name="Rith_QiAt2" Type="Normal">
+		<DisplayName>Meridian Purifying Pill</DisplayName>
+		<Desc>Purifies the meridians, raising Attunement and boosting Max Qi</Desc>
+		<MaxStack>0</MaxStack>
+		<Duration>-1</Duration>
+		<Display>0</Display>
+		<Skills>
+			<li Name="Qi" LevelOver="2"/>
+		</Skills>
+		<Properties>
+			<li Name="NpcLingMaxValue" AddP="0.3"/>
+		</Properties>
+	</Modifier>	
+
+	<Modifier Name="Rith_QiAt3" Type="Normal">
+		<DisplayName>Meridian Widening Pill</DisplayName>
+		<Desc>Widens existing meridians, raising Attunement for a small amount</Desc>
+		<MaxStack>0</MaxStack>
+		<Duration>-1</Duration>
+		<Display>0</Display>
+		<Skills>
+			<li Name="Qi" LevelOver="1"/>
+		</Skills>
+	</Modifier>	
+
+	<Modifier Name="Rith_HeavenSeizingEss" Type="Normal">
+		<DisplayName>Grand Fortune Pill</DisplayName>
+		<Desc>Consume Refined Good fortune from the Immortal Realm for a one time boost to Qi Refinement and Luck </Desc>
+		<MaxStack>0</MaxStack>
+		<Duration>-1</Duration>
+		<Display>0</Display>
+		<BaseFive>0,0,0,0,2</BaseFive>
+		<Properties>
+			<li Name="NpcLingMaxValue" AddP="0.50"/>
+			<li Name="NutritionToJingYuanK" AddV="3"/>
+			<li Name="NutritionToJingYuanK" AddP="0.25"/>
+			<li Name="NutritionWaterAutoRecover" AddV="1"/>
+			<li Name="MaxAge" AddP="-0.1"/>
+			<li Name="PotentialOfBasepracticeAddValue" AddV="-2"/>
+			<li Name="AbilityLvAddV" AddV="-20"/>
+		</Properties>
+	</Modifier>	
+	
+	<Modifier Name="Dan_TribulationDelay" Type="Normal">
+		<DisplayName>Heaven Blinding Pill</DisplayName>
+		<Desc></Desc>
+		<MaxStack>0</MaxStack>
+		<Duration>-1</Duration>
+		<Display>0</Display>
+		<Properties>
+			<li Name="NeckCountdownAddV" AddV="67200"/>
+		</Properties>
+	</Modifier> 
+
+</List></ModifierDefs>

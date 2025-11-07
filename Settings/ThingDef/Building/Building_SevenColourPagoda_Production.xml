@@ -1,0 +1,516 @@
+<ThingDefs><List>
+
+<!--Cauldrons-->
+
+	<ThingDef Type="Building" Name="Rith_EssenceCauldron" Parent="ProductionBase">
+		<TexPath>Spr\Object\Buildings\CauldronSpirit1.png</TexPath>
+		<TexScale>1</TexScale>
+		<ThingName>Myriad Essence Cauldron</ThingName>	
+		<Desc> One third of the Myriad Refining Great Array, the Essence Refining Cauldron extracts and refines the fragmentary remnants of soul energy from Biological remains.</Desc>
+		<ClassName>RithSoulCauldron_Building</ClassName>
+		<ColliderKind>NoPass</ColliderKind>
+		<CastShadow>0</CastShadow>
+		<BlockLight>1</BlockLight>
+		<Collider>
+			<Data>
+			[1,1,1],
+			[1,3,1],
+			[0,4,0],
+			</Data>
+			<Offset>
+				<y>1</y>
+				<x>0</x>
+			</Offset>
+		</Collider>
+		<Building>
+			<BePackage>1</BePackage>
+				<MaxWorker>1</MaxWorker>
+				<WorkAnimation>produce</WorkAnimation>
+				<WorkTexPath>Spr\Object\Buildings\CauldronSpirit1a.png</WorkTexPath>
+			<BeMade>
+				<WorkToMake>800</WorkToMake>
+				<Quality>9</Quality>
+				<StuffCategories>
+					<Stuff name = "MetalBlock"/>
+					<Stuff name = "RockBlock"/>
+					<Stuff name = "WoodBlock"/>
+				</StuffCategories>
+				<CostStuffCount>18</CostStuffCount>
+			</BeMade>
+			<SnowRenderData>
+				<x>2.9</x>
+				<y>3.8</y>
+				<z>1</z>
+			</SnowRenderData>	
+			<ProducePriority>1</ProducePriority>
+			<ProduceKind>DrugProduct</ProduceKind>
+			<Produces>
+				<Produce>
+					<ThingDef>Item_LingQiShuiYC</ThingDef>
+					<Display>Reiki Water</Display>
+					<Count>10</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_OldWoodEssence</ThingDef>
+					<Display>Wood Essence</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_IronMetalEssence</ThingDef>
+					<Display>Metal Essence</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_FireCoppperEssence</ThingDef>
+					<Display>Fire Essence</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_ColdSilverEssence</ThingDef>
+					<Display>Water Essence</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_FireSpark</ThingDef>
+					<Display>Flame Spark</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_OriginShard</ThingDef>
+					<Display>Origin Shard</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_LifeWoodEmbryo</ThingDef>
+					<Display>Life Wood Embryo</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_YangFlameEmbryo</ThingDef>
+					<Display>Yang Flame Embryo</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_SpiritJadeEmbryo</ThingDef>
+					<Display>Spirit-Jade Embryo</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_AbyssalGoldEmbryo</ThingDef>
+					<Display>Abyssal Gold Embryo</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_YinOriginEmbryo</ThingDef>
+					<Display>Yin Origin Embryo</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_AncientWitheredEssence</ThingDef>
+					<Display>Withered Wood Essence</Display>
+					<Count>1</Count>
+				</Produce>	
+				<Produce>
+					<ThingDef>Item_YangEssence</ThingDef>
+					<Display>Fire Yang Essence</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_ProfoundEarthEssence</ThingDef>
+					<Display>Profound Earth Essence</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_ThunderNirvanaEssence</ThingDef>
+					<Display>Nirvana Thunder Essence</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_YinEssence</ThingDef>
+					<Display>Yin Water Essence</Display>
+					<Count>1</Count>
+				</Produce>				
+			</Produces>			
+		</Building>
+	</ThingDef>	
+
+	<ThingDef Type="Building" Name="Rith_BloodCauldron" Parent="ProductionBase">
+		<TexPath>Spr/Object/Buildings/CauldronBlood1.png</TexPath>
+		<TexScale>1</TexScale>
+		<ThingName>Myriad Blood Cauldron</ThingName>
+		<Desc> One third of the Myriad Refining Great Array. The Blood Cauldron extracts and refines the fragmentary remnants of soul energy from Biological remains. This lesser version of the cauldron cant work with whole corpses. </Desc>	
+		<ClassName>RithSoulCauldron_Building</ClassName>
+		<ColliderKind>NoPass</ColliderKind>
+		<CastShadow>0</CastShadow>
+		<BlockLight>1</BlockLight>
+		<Collider>
+			<Data>
+			[1,1,1],
+			[1,3,1],
+			[0,4,0],
+			</Data>
+			<Offset>
+				<y>1</y>
+				<x>0</x>
+			</Offset>
+		</Collider>
+		<Building>
+			<BePackage>1</BePackage>
+			<MaxWorker>1</MaxWorker>
+			<WorkAnimation>ketou</WorkAnimation>
+			<WorkTexPath>spr\object\Buildings\CauldronBlood1a.png</WorkTexPath>
+			<BeMade>
+				<WorkToMake>800</WorkToMake>
+				<Quality>9</Quality>
+				<StuffCategories>
+					<Stuff name = "MetalBlock"/>
+					<Stuff name = "RockBlock"/>
+					<Stuff name = "WoodBlock"/>
+				</StuffCategories>
+				<CostStuffCount>25</CostStuffCount>
+			</BeMade>
+			<SnowRenderData>
+				<x>2.9</x>
+				<y>3.8</y>
+				<z>1</z>
+			</SnowRenderData>	
+			<ProducePriority>1</ProducePriority>
+			<ProduceKind>DrugProduct</ProduceKind>
+			<Produces>
+				<Produce>
+					<ThingDef>Item_LingQiShuiYC</ThingDef>
+					<Display>Reiki Water</Display>
+					<Count>10</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_NormalBlood</ThingDef>
+					<Display>Normal Blood</Display>
+					<Count>8</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_QiEnrichBlood</ThingDef>
+					<Display>Qi-Enriched Blood</Display>
+					<Count>4</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_BloodCrystalRefuse</ThingDef>
+					<Display>Blood Crystal Refuse</Display>
+					<Count>8</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_CondensedBlood</ThingDef>
+					<Display>Blood Crystal</Display>
+					<Count>2</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_RefinedBloodCrystal</ThingDef>
+					<Display>Refined Bloodcrystal</Display>
+					<Count>2</Count>
+				</Produce>
+			</Produces>			
+		</Building>
+		<!--<StoryBnts>
+			<li Name="Process" Desc="Process a corpse in the cauldron" Story="Story_ProcessCorpse" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>  -->
+	</ThingDef>	
+
+	<ThingDef Type="Building" Name="Rith_SoulCauldron" Parent="ProductionBase">
+		<TexPath>Spr\Object\Buildings\CauldronSoul1.png</TexPath>
+		<TexScale>1</TexScale>
+		<ThingName>Myriad Souls Cauldron</ThingName>	
+		<Desc> One third of the Myriad Refining Great Array, the Soul Cauldron extracts and refines the fragmentary remnants of soul energy from Biological remains.</Desc>
+		<ClassName>RithSoulCauldron_Building</ClassName>
+		<ColliderKind>NoPass</ColliderKind>
+		<CastShadow>0</CastShadow>
+		<BlockLight>1</BlockLight>
+		<Collider>
+			<Data>
+			[1,1,1],
+			[1,3,1],
+			[0,4,0],
+			</Data>
+				<Offset>
+				<y>1</y>
+				<x>0</x>
+			</Offset>
+		</Collider>
+		<Building>
+			<BePackage>1</BePackage>
+				<MaxWorker>1</MaxWorker>
+				<WorkAnimation>produce</WorkAnimation>
+				<WorkTexPath>Spr\Object\Buildings\CauldronSoul1a.png</WorkTexPath>
+			<BeMade>
+				<WorkToMake>800</WorkToMake>
+				<Quality>9</Quality>
+				<StuffCategories>
+					<Stuff name = "MetalBlock"/>
+					<Stuff name = "RockBlock"/>
+					<Stuff name = "WoodBlock"/>
+				</StuffCategories>
+				<CostStuffCount>18</CostStuffCount>
+			</BeMade>
+			<SnowRenderData>
+				<x>2.9</x>
+				<y>3.8</y>
+				<z>1</z>
+			</SnowRenderData>	
+			<ProducePriority>1</ProducePriority>
+			<ProduceKind>DrugProduct</ProduceKind>
+			<Produces>
+				<Produce>
+					<ThingDef>Item_QiConCrystal</ThingDef>
+					<Display>Qi Condensation Crystal</Display>
+					<Count>2</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_QiEnrichInk</ThingDef>
+					<Display>Qi-Enriched Ink</Display>
+					<Count>4</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_RefSoulFrag</ThingDef>
+					<Display>Refined Soul Crystal</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_ShiftingVoidCrystal</ThingDef>
+					<Display>Shifting-Void Crystal</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_SoulEssenceLoci</ThingDef>
+					<Display>SoulEssence Loci</Display>
+					<Count>1</Count>
+				</Produce>			
+				<Produce>
+					<ThingDef>Item_LightningSoul</ThingDef>
+					<Display>Lightning Soul</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_ImmortalJadeSlip_Blank</ThingDef>
+					<Display>Jade Slip</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Item_8ThunderArrayCore</ThingDef>
+					<Display>8-Thunder Core</Display>
+					<Count>1</Count>
+				</Produce>		
+				<Produce>
+					<ThingDef>Item_OriginGateArrayCore</ThingDef>
+					<Display>Origin Gate Core</Display>
+					<Count>1</Count>
+				</Produce>
+			</Produces>			
+		</Building>
+	</ThingDef>
+
+<!--General Alchemy furnace, crafts special Dan, cant be used for actual alchemy-->
+
+	<ThingDef Type="Building" Name="RithAlchFurnace" Parent="ProductionBase">	
+		<ThingName>Hongjun's Pill Array</ThingName>
+		<Desc>Sage Immortal Hongjun Shi Developed this variant Pill Array during his Youth, while it is only capable of creating the recipies within its array, it does not require cultivation to use.</Desc>
+		<TexPath>Spr/Object/Buildings/HonjunFurnace1.png</TexPath>
+		<TexScale>0.8</TexScale>
+		<SelectAble>1</SelectAble>
+		<ClassName>RithAlchFurnace_Building</ClassName>
+		<CastShadow>1</CastShadow>
+		<Beauty>20</Beauty>
+		<ShadowSize>
+			<x>0.7</x>
+			<y>0.7</y>
+		</ShadowSize>
+		<ColliderKind>NoPass</ColliderKind>
+		<Collider>
+		
+			<Data>
+			[1,1,1],
+			[1,3,1],
+			[1,1,1],
+			[0,4,0],
+			</Data>
+			<Offset>
+				<y>0.5</y>
+				<x>0</x>
+			</Offset>
+		</Collider>
+		
+		<Flammability>
+			<Flammability>0</Flammability>
+		</Flammability>
+		<Building>
+			<BePackage>1</BePackage>
+			<MaxWorker>2</MaxWorker>
+			<TerrainAffordanceNeeded>Ground</TerrainAffordanceNeeded>
+			<WorkTexPath>Spr/Object/Buildings/HonjunFurnace1a.png</WorkTexPath>
+			<WorkAnimation>produce</WorkAnimation>
+			<BeMade>
+				<WorkToMake>2500</WorkToMake>
+				<Quality>13</Quality>
+				<CostItems>
+					<Item name = "Item_LingStone" count = "100"/>
+					<Item name = "Item_JadeBlock" count = "5"/>
+					<Item name = "Item_CopperBlock" count = "5"/>
+					<Item name = "Item_SilverBlock" count = "5"/>
+					<Item name = "Item_IronBlock" count = "5"/>
+					<Item name = "Item_LingWood" count = "5"/>
+				</CostItems>
+			</BeMade>
+			<SnowRenderData>
+				<x>2.3</x>
+				<y>3.5</y>
+				<z>1</z>
+			</SnowRenderData>
+			<ProduceKind>DrugProduct</ProduceKind>
+			<Produces>
+				<Produce>
+					<ThingDef>Rith_5EleCatalyst</ThingDef>
+					<Display>Qi Catalyst</Display>
+					<Count>7</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Rith_Dan_5ElementEssence</ThingDef>
+					<Display>5 Element Essence</Display>
+					<Count>3</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Rith_Dan_EssGather28</ThingDef>
+					<Display>Devour Dragon Pill</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Rith_Dan_QiAt1</ThingDef>
+					<Display>Meridian Forming Pill</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Rith_Dan_QiAt2</ThingDef>
+					<Display>Meridian Purifying Pill</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Rith_Dan_QiAt3</ThingDef>
+					<Display>Meridian Widening Pill</Display>
+					<Count>1</Count>
+				</Produce>			
+				<Produce>
+					<ThingDef>Rith_Dan_HeavenSeizingEss</ThingDef>
+					<Display>Grand Fortune Pill</Display>
+					<Count>1</Count>
+				</Produce>
+				<Produce>
+					<ThingDef>Rith_Dan_TribulationDelay1Year</ThingDef>
+					<Display>Heaven Blinding Pill</Display>
+					<Count>1</Count>
+				</Produce>
+			</Produces>	
+		</Building>
+		<Element>
+			<Kind>None</Kind>
+			<Value>0</Value>         
+			<Radius>0</Radius>
+			<Failing>1</Failing>
+			<FailRadius>0</FailRadius>
+		</Element>
+	</ThingDef>	
+
+<!--7 Coloured Pagoda: Geomancy Array, doesnt seem to work as an actual Feng Shui Activating building for some reason-->
+
+	<ThingDef Type="Building" Name="Rith7ColourPagoda" Parent="FurnitureBase">
+		<ThingName>7 Colour Pagoda</ThingName>	
+		<Desc>The original 7 Coloured Pagoda was designed by the Great Ancestor Hongjun Laozu as a gift for the Good Fortune Dao Empress who came to treasure it beyond anything else she posessed. Such was its fame that the design spread even to the lower realms. [size=10][color=#D06508] These inexplicably cannot determine Geographic Fengshui but are exceptional at divining nearly -anything- else sometimes to an inexplicable degree.[/color][/size]</Desc>
+		<TexPath>spr\object\Buildings\7ColorPagoda1.png</TexPath>
+		<TexScale>1</TexScale>
+		<Tags>
+			<Tag Name="_WONDER" Level="1"/>
+		</Tags>
+		<SelectAble>1</SelectAble>
+		<CastShadow>0</CastShadow>
+		<BlockLight>1</BlockLight>
+		<Beauty>36</Beauty>
+		<ColliderKind>NoPass</ColliderKind>
+		<Collider>
+		
+			<Data>
+			[0,0,1,1,4,1,1,0,0],
+			[0,1,1,1,1,1,1,1,0],
+			[1,1,1,1,1,1,1,1,1],
+			[1,1,1,1,1,1,1,1,1],
+			[4,1,1,1,3,1,1,1,4],
+			[1,1,1,1,1,1,1,1,1],
+			[1,1,1,1,1,1,1,1,1],
+			[0,1,1,1,1,1,1,1,0],
+			[0,0,1,1,4,1,1,0,0],
+			</Data>
+			<Offset>
+				<y>3</y>
+				<x>0</x>
+			</Offset>
+		</Collider>
+		<Building>
+			<BePackage>1</BePackage>
+			<MaxWorker>4</MaxWorker>
+			<TerrainAffordanceNeeded>Ground</TerrainAffordanceNeeded>
+			<HelperClass>BuildingHelperAutoLight</HelperClass>
+			<HelperClass>BuildingHelperFengshui</HelperClass>
+			<WorkTexPath>spr\object\Buildings\7ColorPagoda1a.png</WorkTexPath>
+			<WorkAnimation>ketou</WorkAnimation>
+				<BeMade>
+					<WorkToMake>1000</WorkToMake>
+					<Quality>13</Quality>
+					<StuffCategories>
+						<Stuff name = "MetalBlock"/>
+						<Stuff name = "RockBlock"/>
+						<Stuff name = "WoodBlock"/>
+					</StuffCategories>
+				<CostStuffCount>200</CostStuffCount>
+					<CostItems>
+						<Item name = "Item_LingStone" count = "1500"/>
+						<Item name = "Item_LingCrystal" count = "5"/>
+						<Item name = "Item_LingStoneBlock" count = "10"/>
+						<Item name = "Item_JadeBlock" count = "50"/>
+					</CostItems>
+				</BeMade>
+			<SnowRenderData>
+				<x>2.5</x>
+				<y>3.84</y>
+				<z>1</z>
+			</SnowRenderData>
+			<ProducePriority>1</ProducePriority>
+			<ProduceKind>Handwork</ProduceKind>
+				<Produces>
+					<Produce>
+						<ThingDef>Item_AuspResBundle</ThingDef>
+						<Display>Auspicious Resource Bundle</Display>
+						<Count>1</Count>
+					</Produce>
+					<Produce>
+						<ThingDef>Item_7ColourScroll</ThingDef>
+						<Display>7 Coloured Scroll</Display>
+						<Count>3</Count>
+					</Produce>	
+					<Produce>
+						<ThingDef>Item_CultivationCompendiumRare</ThingDef>
+						<Display>Cultivation Compendium</Display>
+						<Count>1</Count>
+					</Produce>	
+					<Produce>
+						<ThingDef>Item_FormationCompendiumRare</ThingDef>
+						<Display>Formation Compendium</Display>
+						<Count>1</Count>
+					</Produce>	
+				</Produces>
+			<Light>
+				<Value>300</Value>
+				<Failing>0.8</Failing>
+				<FailRadius>3</FailRadius>
+				<Radius>12</Radius>
+				<Color>FDCB64FF</Color>
+			</Light>				
+		</Building>
+	</ThingDef>	
+
+<!--Add more here-->
+
+</List></ThingDefs>

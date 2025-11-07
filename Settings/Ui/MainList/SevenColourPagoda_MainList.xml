@@ -1,0 +1,38 @@
+<MainList><List>	
+
+	<!--Ornamentation: Qi Gathering buildings-->
+	<Data Kind="Builds" Type="Cultivation" Label="Qi Arrays" Unlock="4" CMDType="Build" Name="RithQiArray1"/>
+	<Data Kind="Builds" Type="Cultivation" Label="Qi Arrays" Unlock="5" CMDType="Build" Name="RithQiArray2"/>
+	<Data Kind="Builds" Type="Cultivation" Label="Qi Arrays" Unlock="6" CMDType="Build" Name="RithQiArray3"/>
+	
+	<!--Unlockable Qi Gathering Building-->
+	<Data Kind="Builds" Type="Cultivation" Label="Qi Arrays" Unclock="5" CMDType="Build" Name="RithQiArray4"/>
+	
+	<!--Production Buildings-->	
+	<Data Kind="Builds" Type="Work" Label="Alchemy" Unlock="4" CMDType="Build" Name="Rith_EssenceCauldron"/>
+	<Data Kind="Builds" Type="Work" Label="Alchemy" Unlock="5" CMDType="Build" Name="Rith_BloodCauldron"/>
+	<Data Kind="Builds" Type="Work" Label="Alchemy" Unlock="6" CMDType="Build" Name="RithAlchFurnace"/>
+	<Data Kind="Builds" Type="Work" Label="Alchemy" Unlock="6" CMDType="Build" Name="Rith7ColourPagoda"/>
+	<Data Kind="Builds" Type="Work" Label="Alchemy" Unlock="6" CMDType="Build" Name="Rith_SoulCauldron"/>	
+
+	<!--Basic Cultivation platforms-->
+	<Data Kind="Builds" Type="Cultivation" Label="Cushions" Unlock="6" CMDType="Build" Name="RithCultCushionlvl3"/>
+	<Data Kind="Builds" Type="Cultivation" Label="Cushions" Unlock="6" CMDType="Build" Name="RithCultPlatform1"/>
+	
+	<!--Unlockable cultivation platform-->
+	<Data Kind="Builds" Type="Cultivation" Label="Cushions" Unlock="5" CMDType="Build" Name="RithCultPlatform2"/>
+
+	<!--Unlockable cultivation wonder-->
+	<Data Kind="Builds" Type="Wonder" Unlock="5" CMDType="Build" Name="NascentOriginGate"/>
+	<Data Kind="Builds" Type="Wonder" Unlock="5" CMDType="Build" Name="AncientParasolTree"/>	
+	<Data Kind="Builds" Type="Wonder" Unlock="5" CMDType="Build" Name="YangFissure"/>
+	<Data Kind="Builds" Type="Wonder" Unlock="5" CMDType="Build" Name="EarthCorePool"/>
+	<Data Kind="Builds" Type="Wonder" Unlock="5" CMDType="Build" Name="8DirThunderArray"/>
+
+	<!--Cosmetic Decorations-->
+	<Data Kind="Builds" Type="Sect" Unlock="5" CMDType="Build" Name="Rith_SmallGate"/> 
+	<Data Kind="Builds" Type="Sect" Unlock="6" CMDType="Build" Name="Build_TheBigGate1"/>        
+
+</List></MainList>
+
+

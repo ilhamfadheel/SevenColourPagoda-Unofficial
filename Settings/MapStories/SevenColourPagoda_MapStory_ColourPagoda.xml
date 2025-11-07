@@ -1,0 +1,663 @@
+<Stories><List>	
+
+<!--Scripts for stuff in 7 colour Pagoda-->
+
+	<Story Name="Story_Item_AuspResBundle" Parent="BaseFillingStory">
+		<DisplayName>Auspicious Resource Bundle</DisplayName>
+		<Desc>A mysterious package of auspicious materials Divined by the 7 Colour Pagoda</Desc>
+		<Kind>None</Kind>
+        <ItemCache2>  <!--base essence materials-->
+			<li>
+				<ThingDef>Item_IronMetalEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.2</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_StoneEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.2</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_ColdSilverEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.2</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_FireCoppperEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.2</Rate>
+			</li>
+            <li>
+				<ThingDef>Item_OldWoodEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.2</Rate>
+			</li> 
+		</ItemCache2>
+        <ItemCache3>  <!--Rare Materials-->
+			<li>
+				<ThingDef>Item_FireSpark</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li>
+            <li>
+				<ThingDef>Item_OriginShard</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li>
+            <li>
+				<ThingDef>Item_LingWood</ThingDef>
+				<Count>1</Count>
+				<Rate>0.2</Rate>
+			</li>
+            <li>
+				<ThingDef>Item_Cinnabar</ThingDef>
+				<Count>5</Count>
+				<Rate>0.25</Rate>
+			</li>
+            <li>
+				<ThingDef>Item_DarksteelRock</ThingDef>
+				<Count>1</Count>
+				<Rate>0.25</Rate>
+			</li>
+            <li>
+				<ThingDef>Item_JadeEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li>
+		</ItemCache3>
+		<ItemCache4>   <!--Very Rare Materials-->
+			<li>
+				<ThingDef>Item_StarEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.2</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_StellarMetalEmbryo</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li>		
+            <li>
+				<ThingDef>Item_SkyStone</ThingDef>
+				<Count>1</Count>
+				<Rate>0.2</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_EarthCoreEmbryo</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li>
+            <li>
+				<ThingDef>Item_YinOriginEmbryo</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li>
+            <li>
+				<ThingDef>Item_YangFlameEmbryo</ThingDef>
+				<Count>5</Count>
+				<Rate>0.1</Rate>
+			</li>
+            <li>
+				<ThingDef>Item_LifeWoodEmbryo</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li>
+            <li>
+				<ThingDef>Item_ExtremeJade</ThingDef>
+				<Count>1</Count>
+				<Rate>0.2</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_ShiftingVoidCrystal</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li>
+		</ItemCache4>
+		<Selections>
+			<li><Display>Open</Display>
+				<OKResult>
+				<![CDATA[	
+				local nR = me:RandomInt(1, 60); 
+				if nR <= 12 then
+					me:AddMsg(XT("[NAME] Opens the Package, It contains some common essence gathering materials, all the remaining items seem to have been consumed by the Pagoda..."));
+					me:DropAwardItemFromCache(story.ItemCache2, 1, 2);
+                elseif nR <= 15 then
+					me:AddMsg(XT("[NAME] Opens the Package, remarkably it contains a rare material, the Pagoda seemed to have claimed all the rest of the materials"));
+					me:DropAwardItemFromCache(story.ItemCache3, 1, 1);
+				elseif nR == 16 then
+					me:AddMsg(XT("[NAME] Opens the Package, and is stunned to find a peak spiritual grade essence material, all the remaining items seem to have been consumed by the Pagoda.. not that they care"));
+					me:DropAwardItemFromCache(story.ItemCache4, 1, 1);
+                else
+				    me:AddMsg(XT("[NAME] Opens the Package. Vexingly, nothing in it was Auspicious. At least the Pagoda returned most of the materials, some appear to have been ruined inexplicably"));
+				    me:DropAwardItem("Item_Wood", 3);
+					me:DropAwardItem("Item_BrownRock", 3);
+					me:DropAwardItem("Item_IronRock", 3);
+					me:DropAwardItem("Item_SilverRock", 3);
+					me:DropAwardItem("Item_CopperRock",3);
+					me:DropAwardItem("Item_Garbage", 12);
+                end
+				story:RemoveBindItem();
+				]]>		
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+<!--7 Coloured Scroll-->
+
+	<Story Name="Story_7ColourScroll" Parent="BaseFillingStory">
+		<DisplayName>7 Colour Scroll</DisplayName>
+		<Desc>A mysterious scroll created by the 7 Coloured Pagoda, it appears to contain information within</Desc>
+		<Kind>None</Kind>
+		<ItemCache2>  <!--rare essence materials-->
+			<li>
+				<ThingDef>Item_ShiftingVoidCrystal</ThingDef>
+				<Count>1</Count>
+				<Rate>0.3</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_StellarMetalEmbryo</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_EarthCoreEmbryo</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_LightningSoul</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_DragonBoneJade</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_JarImmortalEarth</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li>  
+			<li>
+				<ThingDef>Item_YangEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_AncientWitheredEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_YinEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_ThunderNirvanaEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_ProfoundEarthEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+		</ItemCache2>
+		<Selections>
+			<li><Display>Read</Display>
+				<OKResult>
+				<![CDATA[	
+				local nR = me:RandomInt(1, 30);
+				local nY = me:RandomInt(5, 60);
+				
+				if nR <= 10 then
+					local nD = me:RandomInt(1, 8);
+					if me:GetGLevel() == 0 then
+						if nD == 1 then
+							me:AddMsg(XT("[NAME] Improved their knowledge of Medicines"));
+							me:AddModifier("HotStory_MedicineLv");
+						elseif nD == 2 then
+							me:AddMsg(XT("[NAME] Improved their knowledge of Cooking"));
+							me:AddModifier("HotStory_CookingLv");
+						elseif nD == 3 then
+							me:AddMsg(XT("[NAME] Improved their knowledge of Building"));
+							me:AddModifier("HotStory_BuildingLv");
+						elseif nD == 4 then
+							me:AddMsg(XT("[NAME] Improved their knowledge of Farming"));
+							me:AddModifier("HotStory_FarmingLv");
+						elseif nD == 5 then
+							me:AddMsg(XT("[NAME] Improved their knowledge of Mining "));
+							me:AddModifier("HotStory_MiningLv");
+						elseif nD == 6 then
+							me:AddMsg(XT("[NAME] Improved their understanding of Fine Arts"));
+							me:AddModifier("HotStory_ArtLv");
+						elseif nD == 7 then
+							me:AddMsg(XT("[NAME] Improved their knowledge of Crafting "));
+							me:AddModifier("HotStory_ManualLv");
+						else
+							me:AddMsg(XT("[NAME] Improved their understanding of Social Interaction "));
+							me:AddModifier("HotStory_SocialContactLv");
+						end	
+					else 
+						me:AddMsg(XT("[NAME] opens the scroll and reads what is inside. The writings contain insights into the myriad Daos that make up the heavens"));
+						if nD <= 2 then
+							me:AddTreeExp(nY * 400);
+						elseif nD == 3 then
+							me:AddMsg(XT("[NAME] opens the scroll, it dissolved into a strand of Qi that enters your meridians"));
+							me:AddModifier("HotStory_QiLv");
+						elseif nD == 4 then
+							me:AddMsg(XT("[NAME] opens the scroll, it places a fragment of knowledge from the Immortal realm into your mind!"));
+							me:AddModifier("HotStory_FabaoLv");
+						elseif nD == 5 then 
+							me:AddMsg(XT("[NAME] opens the scroll, Scenes of a fearful battle beyond the heaven flicker through your minds eye!"));
+							me:AddModifier("HotStory_FightSkillLv");
+						elseif nD == 7 then
+							if me:IsTouchNeck() == false then
+								if me:GetGLevel() > 6 then
+									me:AddPracticeResource("Stage",me:GetGLevel() * 2000)
+								else
+									me:AddPracticeResource("Stage",me:GetGLevel() * 100)
+								end	
+							else 	
+								me:AddTreeExp(nY * 400);	
+							end
+						else
+							if me:GetGLevel() > 9 then
+								me:AddMsg(XT("[NAME] opens the scroll and reads what is inside. profound power transforms their Nascent Soul slightly"));
+								me:DivideGodSoul(true,1);
+							else
+								me:AddTreeExp(nY * 400);
+							end
+						end	
+					end
+				
+				elseif nR >= 11 and nR <= 12 then
+					me:AddMsg(XT("[NAME]opens the scroll and reads what is inside. An Esoteric method is inscribed within!"));
+					me:DropRandomItem("Esoterica")
+
+				elseif nR == 13 then
+					if world:IsBuildingUnlocked("NascentOriginGate") == false then
+						me:AddMsg(XT("[NAME] finds designs for the cultivation wonder 'Nascent Origins Gate'. This remarkable construction seems to have sprung fully formed from the 7 Color pagoda... however as you look at it.. you recall that there is a fabled Immortal Emperor who's treasured throne seems.. awefully similar"));
+						world:UnlockBuilding("NascentOriginGate");
+					else
+						me:AddMsg(XT("[NAME] gasps as the scroll disperses into smoke leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end
+
+				elseif nR == 14 then 
+					if world:IsBuildingUnlocked("AncientParasolTree") == false then
+						me:AddMsg(XT("[NAME] finds designs for the cultivation wonder 'Ancient Parasol Tree'. Only lesser varients of this tree exist in the lower realm. Ancient varients are much prized by Phoenixes..."));
+						world:UnlockBuilding("AncientParasolTree");
+					else
+						me:AddMsg(XT("[NAME] gasps as the scroll disperses into smoke leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end
+
+				elseif nR == 15 then
+					if world:IsBuildingUnlocked("YangFissure") == false then
+						me:AddMsg(XT("[NAME] finds instructions on how to open a path to a 'Yang Immortal Spatial Fissure'. while the designs seem... legitimate, if it goes wrong, you would probably become an enemy of the world!"));
+						world:UnlockBuilding("YangFissure");
+					else
+						me:AddMsg(XT("[NAME] gasps as the scroll disperses into smoke leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end	
+
+					elseif nR == 16 then
+					if world:IsBuildingUnlocked("EarthCorePool") == false then
+						me:AddMsg(XT("[NAME] finds designs for the cultivation wonder 'Earthcore Pool'. The designs contain several concerning references to the 'Heavenly Rebirth Great School'..."));
+						world:UnlockBuilding("EarthCorePool");
+					else
+						me:AddMsg(XT("[NAME] gasps as the scroll disperses into smoke leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end
+
+				elseif nR == 17 then
+					if world:IsBuildingUnlocked("8DirThunderArray") == false then
+						me:AddMsg(XT("[NAME] finds designs for the cultivation wonder '8 Tribulations Thunder Pond'. According to the designs this building appears to originate with the monolithic 'Myriad Thunder Samsara Sect' from 8 Thunders Immortal Realm... how the pagoda got this design... you cant help but worry a little?"));
+						world:UnlockBuilding("8DirThunderArray");
+					else
+						me:AddMsg(XT("[NAME] gasps as the scroll disperses into smoke leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end
+				
+				elseif nR == 18 then
+					me:AddMsg(XT("[NAME] opens the scroll. It vanishes in a crack of power and smoke revealing a Compendium of rare formations from your current realm!"));
+					me:DropAwardItem("Item_FormationCompendiumRare", 1);
+
+				elseif nR == 19 then
+					me:AddMsg(XT("[NAME] opens the scroll. it vanishes in a crack of power and smoke revealing a Compendium of cultivation laws from your current realm!"));
+					me:DropAwardItem("Item_CultivationCompendiumRare", 1);
+
+				elseif nR == 20 then
+					if world:IsBuildingUnlocked("RithCultPlatform2") == false then
+						me:AddMsg(XT("[NAME] finds designs for a remarkable cultivation platform...how the pagoda aquired such a design is...perplexing"));
+						world:UnlockBuilding("RithCultPlatform2");
+					else
+						me:AddMsg(XT("[NAME] gasps as the scroll disperses into smoke leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end
+
+				elseif nR == 21 then
+					if world:IsBuildingUnlocked("RithQiArray4") == false then
+						me:AddMsg(XT("[NAME] finds designs for a remarkable Qi Gathering Array Construction...Such a design would be the jewel in any sect.. although the resources needed to make it are.. perplexing"));
+						world:UnlockBuilding("RithQiArray4");
+					else
+						me:AddMsg(XT("[NAME] gasps as the scroll disperses into smoke leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end
+					
+			    else
+					if me:GetLuck() <= me:RandomInt(1, 11) and me:GetFlag(666) == 0 then
+						me:SetFlag(666, 1);
+				   		me:AddMsg(XT("As [NAME] picks up the scroll and feels their mind shake as the gaze of 'The Supreme Sage of Scritches', Feline Transcendant of a bizzare realmplane called CatVids4Life momentarily eclipses your planes spatial coordinates while hunting for a Cosmic Gold Rat"));
+						me:AddMsg(XT("[NAME] Carefully puts down this scroll... looking around noone else seems to have noticed this apparnt brush with world ending calamity...and after a few careful moments consideration...[NAME] feeds this particular scroll to a nearby tortoise... Better safe than sorry"));
+					elseif me:GetLuck() <= me:RandomInt(1, 11) and me:GetFlag(666) == 1 then
+						me:AddMsg(XT("As [NAME] picks up the scroll a pulsing sonorous tone stuns your mind, scenes of mortal devastation are shown while a voice booms THIS... THIS IS THE...*lost* .DO NOT LISTEN TO THE OTHERS, THEY ARE THE FALSE PROPHETS...THIS IS THE TRUE WAY... "));
+						me:AddMsg(XT("FOLLOW US... NOT THE OTHERS.. THEY ARE THE EVIL ONES... the terrible voice fades away to the sound of a celestial chorus..."));
+						me:AddMsg(XT("Shaken [NAME] realises why... perhaps.. these scrolls could be considered 'infamous' in their own way... meanwhile the scroll in question turns into a small colourful feline and vanishes in a rainbow flash with a wierd sound"));
+					else
+						me:AddMsg(XT("[NAME] opens the scroll and reads what is inside. Its just bunch of disjointed writings, some of it is interesting, particulary the funny moving illustration of a cat, but nothing is valuable... after a moment the scroll disperses into light and flys back to the 7 Coloured Pagoda"));
+					end
+				end
+				story:RemoveBindItem();
+				]]>		
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+<!--Rare Formations Compendium-->
+
+    <Story Name="Story_7ColorFormationTome" Parent="BaseFillingStory">
+		<DisplayName>7 Colour Formation Tome</DisplayName>
+		<Desc>A teaching compendium of basic formations from the lower realms, once the user selects a formation to learn, it seems as if the rest of this slip will be rendered useless</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li><Display>Xianxian Formation</Display>
+				<OKResult>
+                    <![CDATA[	
+					me:AddMsg(XT("Records the mysterious map of Wuxian Sword Formation. It is rumored that this array is the first killing array in ancient times."));
+					me:DropAwardItem("Item_MiBao_ZhuXianZhenTu", 1);
+					story:RemoveBindItem();
+                    ]]>
+                </OKResult>         
+            </li>           
+
+			<li><Display>Beidou Zhenwu Slayer</Display>
+				<OKResult>
+				<![CDATA[
+					me:AddMsg(XT("Records the secret map of the Beidou Zhenwu Slaying Demon Array. It is rumored that this array can lead the Beidou to break the delusional light and have the power to destroy all the magic."));
+					me:DropAwardItem("Item_MiBao_QiXingZhenTu", 1);
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li>   
+
+            <li><Display>Heaven and Earth Five-Party Immortal Array</Display>
+				<OKResult>
+					<![CDATA[
+					me:AddMsg(XT("Record the secret map of the Heaven and Earth Wufang Immortal Array. It is rumored that this array can be set under the immortal enchantment of the Heaven and Earth Wufang Banner to protect Zhou Tianwanjie."));
+					me:DropAwardItem("Item_MiBao_TianDiWuFangZhenTu", 1);
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Nine Royal Fulong Formation</Display>
+				<OKResult>
+					<![CDATA[
+					me:AddMsg(XT("Record the secret map of the nine royal dragon-shaped array. It is rumored that this array is the dragon's array. Under the cloth, you can use the dragon soul to perform some powerful array magic."));
+					me:DropAwardItem("Item_MiBao_LongXingZhenTu", 1);
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>True Phoenix Feather Sword Array</Display>
+				<OKResult>
+					<![CDATA[
+					me:AddMsg(XT("Record the secret map of the real Phoenix Feather Sword Formation. It is rumored that this array is the Royal Phoenix Formation, and the cloth can use the Phoenix Soul to perform some powerful array magical powers."));
+					me:DropAwardItem("Item_MiBao_FengHunZhenTu", 1);
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Yin and yang Array</Display>
+				<OKResult>
+					<![CDATA[
+					me:AddMsg(XT("Record the secret spectrum of the yin and yang two-line god array. It is rumored that this array controls the way of yin and yang."));
+					me:DropAwardItem("Item_MiBao_YinYangZhenTu", 1);
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Sanyin Sanjue Chart</Display>
+				<OKResult>
+					<![CDATA[
+					me:AddMsg(XT("Records the secret map of the Sanyin and Sanyue arrays. It is rumored that this array gathered the power of pure Yin. With this method, the power has greatly increased."));
+					me:DropAwardItem("Item_MiBao_SanYinZhenTu", 1);
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Zhu Tian Liu Yu Ceremony Chart</Display>
+				<OKResult>
+					<![CDATA[
+					me:AddMsg(XT("Records the secret map of the array of the six royal ceremonies of the heavens. It is rumored that this array is the spiritual atmosphere of the six royal palaces in Tianting."));
+					me:DropAwardItem("Item_MiBao_LiuYuZhenTu", 1);
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Eight Gates Sky Slayer Chart</Display>
+				<OKResult>
+					<![CDATA[
+					me:AddMsg(XT("Records the secret map of the Eight-Armed Sword Array. It is rumored that this array is formed by the principles of the Eight-Armed Array."));
+					me:DropAwardItem("Item_MiBao_BaMenZhenTu", 1);
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Congenital Otsuki Chart</Display>
+				<OKResult>
+					<![CDATA[
+					me:AddMsg(XT("Records the secret map of the congenital Otokijinjin array. It is rumored that this array can revive all things with the energy that can awaken the hair that grows between heaven and earth."));
+					me:DropAwardItem("Item_MiBao_ShenMuZhenTu", 1);
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Rosey Cloud Grotto:Guifeng in Wufeng Town Chart</Display>
+				<OKResult>
+					<![CDATA[
+					me:AddMsg(XT("Record the secret map of Wufeng Town's return to the market. It is rumored that this array can protect one side in the shape of Wufeng, which is indestructible."));
+					me:DropAwardItem("Item_MiBao_WuYueZhenTu", 1);
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li>   
+		</Selections>
+	</Story>
+
+<!--Cultivation Law compendium-->
+
+    <Story Name="Story_7ColorCultivationTome" Parent="BaseFillingStory">
+		<DisplayName>7 Colour Formation Jade Slip</DisplayName>
+		<Desc>A Compendium of Rare and Interesting Cultivation Laws of your realm plane, it seems you can select one from the tome to learn. it is unclear what happens if you already know the law you try to learn</Desc>
+		<Kind>None</Kind>
+		<ItemCache2>  <!--rare essence materials-->
+			<li>
+				<ThingDef>Item_ShiftingVoidCrystal</ThingDef>
+				<Count>1</Count>
+				<Rate>0.3</Rate>
+			</li> 
+					<li>
+				<ThingDef>Item_StellarMetalEmbryo</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li> 
+					<li>
+				<ThingDef>Item_EarthCoreEmbryo</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_LightningSoul</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_DragonBoneJade</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_JarImmortalEarth</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li>  
+			<li>
+				<ThingDef>Item_YangEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_AncientWitheredEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_YinEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_ThunderNirvanaEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_ProfoundEarthEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+		</ItemCache2>
+
+		<Selections>
+			<li><Display>Myriad Treasures True Dharma (Wood, Treasure Refinement)</Display>
+				<OKResult>
+                    <![CDATA[	
+					if world:IsGongUnLocked("Gong_2_Mu") == false then
+						me:AddMsg(XT("[NAME] gasps as the Jade slip reveals the methods for cultivating Myriad Treasures True Dharma!"));
+						me:UnLockGong("Gong_2_Mu");
+					else
+						me:AddMsg(XT("[NAME] gasps as the scroll disperses into smoke leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end	
+					story:RemoveBindItem();
+                    ]]>
+                </OKResult>         
+            </li>           
+
+			<li><Display>7 Slaughtering Swords (Metal, Treasure Combat)</Display>
+				<OKResult>
+				<![CDATA[
+					if world:IsGongUnLocked("Gong_3_Jin") == false then
+						me:AddMsg(XT("[NAME] gasps as the Jade slip reveals the methods for cultivating 7 Slaughtering Swords!"));
+						me:UnLockGong("Gong_3_Jin");
+					else
+						me:AddMsg(XT("[NAME] watches as the jade slip crumbles away leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end
+
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li>   
+
+            <li><Display>Jade Purity Law (None, Support)</Display>
+				<OKResult>
+					<![CDATA[
+					if world:IsGongUnLocked("Gong_4_None") == false then
+						me:AddMsg(XT("[NAME] gasps as the Jade slip reveals the methods for cultivating Jade Purity Law!"));
+						me:UnLockGong("Gong_4_None");
+					else
+						me:AddMsg(XT("[NAME] watches as the jade slip crumbles away leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end	
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Heaven Stealing Law (Earth, Combat)</Display>
+				<OKResult>
+					<![CDATA[
+					if world:IsGongUnLocked("Gong_5_Tu") == false then
+						me:AddMsg(XT("[NAME] gasps as the Jade slip reveals the methods for cultivating Heaven Stealing Law! "));
+						me:UnLockGong("Gong_5_Tu");
+					else
+						me:AddMsg(XT("[NAME] watches as the jade slip crumbles away leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end	
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>9 Turns Golden Elixir (Fire, Alchemy)</Display>
+				<OKResult>
+					<![CDATA[
+					if world:IsGongUnLocked("Gong_6_Huo") == false then
+						me:AddMsg(XT("[NAME] gasps as the Jade slip reveals the methods for cultivating 9 Turns Golden Elixir!"));
+						me:UnLockGong("Gong_6_Huo"); 
+					else
+						me:AddMsg(XT("[NAME] watches as the jade slip crumbles away leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end	
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Supreme Emotion Severing Law (Fire, Spells)</Display>
+				<OKResult>
+					<![CDATA[
+					if world:IsGongUnLocked("Gong_7_Huo") == false then
+						me:AddMsg(XT("[NAME] gasps as the Jade slip reveals the methods for cultivating Supreme Emotion Severing Law!"));
+						me:UnLockGong("Gong_7_Huo"); 
+					else
+						me:AddMsg(XT("[NAME] watches as the jade slip crumbles away leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end	
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Five Primordial Symbols Manual (None, Charms)</Display>
+				<OKResult>
+					<![CDATA[
+					if world:IsGongUnLocked("Gong_12_None") == false then
+						me:AddMsg(XT("[NAME] gasps as the Jade slip reveals the methods for cultivating Five Primordial Symbols Manual!"));
+						me:UnLockGong("Gong_12_None");
+					else
+						me:AddMsg(XT("[NAME] watches as the jade slip crumbles away leaving behind a rare resource"));
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 1);
+					end	
+					story:RemoveBindItem();
+					]]>
+                </OKResult>         
+            </li> 
+		</Selections>
+	</Story>
+
+</List></Stories>

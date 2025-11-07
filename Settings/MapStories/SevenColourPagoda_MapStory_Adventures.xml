@@ -1,0 +1,136 @@
+<Stories><List>	
+
+<!--	local ran = math.random(1,15); -->
+
+	<Story Name="SCP_secrets_minedeposit"  Parent="BaseFillingStory">
+		<DisplayName>Spirit Stone Deposit</DisplayName>
+		<Desc>[NAME] was able to locate the rumored spirit stone deposit located in [PLACE].</Desc>
+		<ItemCache>  
+			<li>
+				<ThingDef>Item_LingStone</ThingDef>
+				<Count>60</Count>
+				<Rate>1</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_LingStone</ThingDef>
+				<Count>20</Count>
+				<Rate>0.5</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_LingCrystal</ThingDef>
+				<Count>1</Count>
+				<Rate>0.2</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_ImmortalLingStone</ThingDef>
+				<Count>1</Count>
+				<Rate>0.03</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_ImmortalLingCrystal</ThingDef>
+				<Count>1</Count>
+				<Rate>0.01</Rate>
+			</li>
+		</ItemCache>
+		<ItemCache2>  
+			<li>
+				<ThingDef>Item_LingStone</ThingDef>
+				<Count>80</Count>
+				<Rate>1</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_LingStone</ThingDef>
+				<Count>35</Count>
+				<Rate>0.5</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_LingCrystal</ThingDef>
+				<Count>5</Count>
+				<Rate>1</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_LingCrystal</ThingDef>
+				<Count>2</Count>
+				<Rate>0.5</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_ImmortalLingStone</ThingDef>
+				<Count>1</Count>
+				<Rate>0.03</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_ImmortalLingCrystal</ThingDef>
+				<Count>1</Count>
+				<Rate>0.01</Rate>
+			</li>
+		</ItemCache2>
+		<ItemCache3>  
+			<li>
+				<ThingDef>Item_LingStone</ThingDef>
+				<Count>150</Count>
+				<Rate>1</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_LingStone</ThingDef>
+				<Count>65</Count>
+				<Rate>0.5</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_LingCrystal</ThingDef>
+				<Count>7</Count>
+				<Rate>1</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_LingCrystal</ThingDef>
+				<Count>3</Count>
+				<Rate>0.5</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_ImmortalLingStone</ThingDef>
+				<Count>2</Count>
+				<Rate>1</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_ImmortalLingStone</ThingDef>
+				<Count>1</Count>
+				<Rate>0.5</Rate>
+			</li>
+			<li>
+				<ThingDef>Item_ImmortalLingCrystal</ThingDef>
+				<Count>1</Count>
+				<Rate>0.5</Rate>
+			</li>
+		</ItemCache3>
+		<Selections>
+			<li>
+				<Display>Prospect the site</Display>
+				<Tip>Try your best</Tip>
+				<OKResult><![CDATA[
+							local ran = math.random(1,25);
+							if (ran <= 13) then
+								me:AddMsg("Seems [NAME] only found a small deposit.");
+								me:DropAwardItem("Item_LingStone", 40);
+								story:FinishSecret();
+							elseif (ran >= 13) and (ran <= 19) then
+								me:AddMsg("Seems [NAME] found a small-to-medium deposit.");
+								me:DropAwardItemFromCache(story.ItemCache, 1, 1);
+								story:FinishSecret();
+							elseif (ran >= 20) and (ran <= 24) then
+								me:AddMsg("Seems [NAME] found a medium deposit.");
+								me:DropAwardItemFromCache(story.ItemCache, 2, 1);
+								story:FinishSecret();
+							elseif (ran == 25 ) then
+								me:AddMsg("Seems [NAME] found a good sized deposit.");
+								me:DropAwardItemFromCache(story.ItemCache, 3, 1);
+								story:FinishSecret();
+							end
+				]]></OKResult>
+			</li>
+			<li>
+				<Display>Leave</Display>
+				<OKResult>me:AddMsg("[NAME] decided to leave the site.");</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+</List></Stories>

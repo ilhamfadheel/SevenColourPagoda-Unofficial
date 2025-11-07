@@ -1,0 +1,204 @@
+<Stories><List>	
+
+<!--Scripts for stuff from Soul cauldron-->
+
+	<Story Name="Story_Item_RefSoulFrag" Parent="BaseFillingStory">
+		<DisplayName>Refined SoulCrystal Cluster</DisplayName>
+		<Desc>A crystallisation of refined soul essence, there is something glittering within, break it open?</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li><Display>Break Open</Display>
+				<OKResult>
+				<![CDATA[	
+				local nR = me:RandomInt(1, 9) 
+				if nR <= 2 then
+					me:AddMsg(XT("As [NAME] Randomly breaks appart the aglomeration a shimmering viscous liquid seeps out, it gives them a creepy feeling as they collect it"));
+					me:DropAwardItem("Item_SoulCrystalYou", 1);
+				elseif nR > 2 and nR <= 4 then
+					me:AddMsg(XT("As [NAME] Decisively breaks appart the aglomeration a smooth elegant shard catches their attention, the light within it calms their nerves"));
+					me:DropAwardItem("Item_SoulCrystalNing", 1);	
+				elseif nR > 4 and nR <=6 then
+					me:AddMsg(XT("As [NAME] Carefully splits appart the aglomeration a sparkling robust crystal catches their eye, they involuntarily laugh out loud"));
+					me:DropAwardItem("Item_SoulCrystalLing", 1);
+				elseif nR == 7 then
+					me:AddMsg(XT("As [NAME] Carefully splits appart the aglomeration, bitter cold seeps out making them gasp in shock!"));
+					me:DropAwardItem("Item_SoulPearl", 1);
+				else
+					me:AddMsg("[NAME] Broke open the Agglomeration but it was just reflected light.");	
+				end
+				story:RemoveBindItem();
+				]]>		
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+	
+
+	<Story Name="Story_SoulEssenceLoci" Parent="BaseFillingStory">
+		<DisplayName>Soul Essence Loci</DisplayName>
+		<Desc>A crystallisation of rarified essence, embodying Yin and Yang, Nascent soul energy is artifically coalescing within</Desc>
+		<Kind>None</Kind>
+
+		<ItemCache2>  <!--common soul materials-->
+			<li>
+				<ThingDef>Item_SoulCrystalYou</ThingDef>
+				<Count>1</Count>
+				<Rate>0.3</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_SoulCrystalNing</ThingDef>
+				<Count>1</Count>
+				<Rate>0.3</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_SoulCrystalLing</ThingDef>
+				<Count>1</Count>
+				<Rate>0.3</Rate>	
+			</li> 
+			<li>
+				<ThingDef>Item_SoulPearl</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li> 
+		</ItemCache2>
+		<ItemCache3>  <!--rare rare materials-->
+			<li>
+				<ThingDef>Item_SoulCrystalYou</ThingDef>
+				<Count>3</Count>
+				<Rate>0.2</Rate>
+			</li> 
+					<li>
+				<ThingDef>Item_SoulCrystalNing</ThingDef>
+				<Count>3</Count>
+				<Rate>0.2</Rate>
+			</li> 
+					<li>
+				<ThingDef>Item_SoulCrystalLing</ThingDef>
+				<Count>3</Count>
+				<Rate>0.2</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_SoulPearl</ThingDef>
+				<Count>2</Count>
+				<Rate>0.1</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_ShiftingVoidCrystal</ThingDef>
+				<Count>1</Count>
+				<Rate>0.1</Rate>
+			</li> 
+					<li>
+				<ThingDef>Item_YinEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+					<li>
+				<ThingDef>Item_YangEssence</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_LightningSoul</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+			<li>
+				<ThingDef>Item_Dan_LingYuanZhong</ThingDef>
+				<Count>1</Count>
+				<Rate>0.05</Rate>
+			</li> 
+		</ItemCache3>
+		
+		<Selections>
+			<li><Display>Interact with the Loci</Display>
+				<DisplayCondition>
+					<![CDATA[	
+					me:GetGLevel() == 0 
+					]]>
+				</DisplayCondition>
+				<OKResult>
+				<![CDATA[
+				local nR = me:RandomInt(1, 3);	
+				if nR == 1 then
+					local nD = me:RandomInt(1, 8);
+					if me:GetLuck() >= me:RandomInt(1, 11) then
+					me:AddMsg(XT("[NAME] stares hard at the Loci... for a few seconds nothing happens then they get a flicker of light from it"));
+						if nD == 1 then
+							me:AddMsg(XT("[NAME] Improved their knowledge of Medicines"));
+							me:AddModifier("HotStory_MedicineLv");
+						elseif nD == 2 then
+							me:AddMsg(XT("NAME] Improved their knowledge of Cooking"));
+							me:AddModifier("HotStory_CookingLv");
+						elseif nD == 3 then
+							me:AddMsg(XT("NAME] Improved their knowledge of Building"));
+							me:AddModifier("HotStory_BuildingLv");
+						elseif nD == 4 then
+							me:AddMsg(XT("NAME] Improved their knowledge of Farming"));
+							me:AddModifier("HotStory_FarmingLv");
+						elseif nD == 5 then
+							me:AddMsg(XT("NAME] Improved their knowledge of Mining "));
+							me:AddModifier("HotStory_MiningLv");
+						elseif nD == 6 then
+							me:AddMsg(XT("NAME] Improved their understanding of Fine Arts"));
+							me:AddModifier("HotStory_ArtLv");
+						elseif nD == 7 then
+							me:AddMsg(XT("NAME] Improved their knowledge of Crafting "));
+							me:AddModifier("HotStory_ManualLv");
+						else
+							me:AddMsg(XT("NAME] Improved their understanding of Social Interaction "));
+							me:AddModifier("HotStory_SocialContactLv");
+						end	
+					else 
+						me:AddMsg(XT("[NAME] stares hard at the Loci... nothing happens for a few seconds then it crumbles into dust..."));
+					end
+				elseif nR == 2 then
+					me:AddMsg(XT("[NAME] finds the loci getting to hot to touch, with a yelp they drop it shattering it..."));
+					me:DropAwardItemFromCache(story.ItemCache2, 1, 2);
+				else
+					me:AddMsg(XT("[NAME] finds the loci getting so cold it burns.. but before they can react it dissolves into mist"));
+				end
+				story:RemoveBindItem();
+				]]>		
+				</OKResult>
+			</li>
+
+			<li><Display>Interact with the Loci</Display>
+				<DisplayCondition>
+					<![CDATA[	
+					me:GetGLevel() >= 1
+					]]>
+				</DisplayCondition>
+				<OKResult>
+				<![CDATA[	
+				local nR = me:RandomInt(1, 9) 
+				if nR <= 3 then
+					me:AddMsg(XT("As [NAME] pushes their Qi into the Loci, they get a faint flicker of resonance, then the crystal melts away leaving beind some items"));
+					if me:GetLuck() >= me:RandomInt(1, 11) then
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 4);
+						me:DropAwardItemFromCache(story.ItemCache3, 1, 1);
+					else
+						me:DropAwardItemFromCache(story.ItemCache2, 1, 3);
+					end
+				elseif nR == 4 then
+					me:AddMsg(XT("As [NAME] Pushes a strand of Qi into the loci it burns hot, warping the air around it and transforming rapidly before their eyes"));
+					me:DropAwardItem("Item_YangEssence", 1);	
+				elseif nR == 5 then
+					me:AddMsg(XT("As [NAME] Pushes a strand of Qi into the loci it burns cold, warping the air around it and transforming rapidly before their eyes"));
+					me:DropAwardItem("Item_YinEssence", 1);
+				elseif nR == 6 then
+					me:AddMsg(XT("As [NAME] Pushes a strand of Qi into the loci lightening flickers within, warping the air around it and transforming rapidly before their eyes"));
+					me:DropAwardItem("Item_LightningSoul", 1);
+				elseif nR == 7 then
+					me:AddMsg(XT("As [NAME] Pushes a strand of Qi into the loci and a gentle warmth fills the surroundings, warping the air around it and transforming rapidly before their eyes"));
+					me:DropAwardItem("Item_Dan_LingYuanZhong", 1);
+				else
+					me:AddMsg("[NAME] blinks as the soul loci dissolves away into mist leaving nothing behind.. what a nuisence!");	
+				end
+				story:RemoveBindItem();
+				]]>		
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+	
+</List></Stories>

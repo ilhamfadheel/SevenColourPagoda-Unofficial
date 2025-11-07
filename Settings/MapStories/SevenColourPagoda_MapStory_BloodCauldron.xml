@@ -1,0 +1,589 @@
+<Stories><List>	
+
+<!--Scripts for stuff from Blood Cauldron-->
+
+	<Story Name="Story_Item_CondensedBlood" Parent="BaseFillingStory">
+		<DisplayName>Blood Crystal</DisplayName>
+		<Desc>Looking at the Blood Crystal what could be gained from breaking it?</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li><Display>Pierce the crystal.</Display>
+				<OKResult>
+				<![CDATA[	
+				local nR = me:RandomInt(1, 59) 
+				if nR <= 15 then
+					me:AddMsg(XT("[NAME] observes some traces of qi rich blood, they manage to gather a single vial of synthesised monster blood"));
+					me:DropAwardItem("Item_MonsterBlood", 1);
+					me:DropAwardItem("Item_QiEnrichBlood", 4);
+					me:DropAwardItem("Item_BloodCrystalRefuse", 1);	
+				elseif nR <= 21  then
+					me:AddMsg(XT("[NAME] finds the blood inside is hot to touch and contains strands of qi , comparable to monster blood, they manage to gather a few vials"));
+					me:DropAwardItem("Item_MonsterBlood", 2);
+					me:DropAwardItem("Item_QiEnrichBlood", 3);
+					me:DropAwardItem("Item_BloodCrystalRefuse", 1);		
+				elseif nR <= 24 then
+					me:AddMsg(XT("[NAME] is surprised, the Blood within is near boiling point and rich in qi, they mange to gather several vials"));
+					me:DropAwardItem("Item_MonsterBlood", 5);
+					me:DropAwardItem("Item_BloodCrystalRefuse", 1);	
+                elseif nR == 25 then
+					me:AddMsg(XT("[NAME] exclaims in shock! A natural treasure has formed within the cystallization!"));
+					me:DropAwardItem("Item_EarthEssence1", 1);
+					me:DropAwardItem("Item_BloodCrystalRefuse", 1);	
+				else
+					me:AddMsg("[NAME] finds that the blood inside is unaltered and can be recovered.");	
+				    me:DropAwardItem("Item_QiEnrichBlood", 3);
+					me:DropAwardItem("Item_BloodCrystalRefuse", 1);	
+				end
+				story:RemoveBindItem();
+				]]>		
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+	
+<!--Refined Blood Crystal Opening-->
+
+	<Story Name="Story_RefinedBloodCrystal" Parent="BaseFillingStory">
+		<DisplayName>Refined Blood Crystal</DisplayName>
+		<Desc>This Blood Crystal looks to have higher quality items within the crystal.</Desc>
+		<Kind>None</Kind>
+		<ItemCache>  <!--base essence materials-->
+				<li>
+					<ThingDef>Item_CondensedBlood</ThingDef>
+					<Count>3</Count>
+					<Rate>0.5</Rate>
+				</li>
+				<li>
+					<ThingDef>Item_BloodlineCatalyst</ThingDef>
+					<Count>1</Count>
+					<Rate>0.25</Rate>
+				</li>
+				<li>
+					<ThingDef>Item_YangBlood</ThingDef>
+					<Count>1</Count>
+					<Rate>0.05</Rate>
+				</li>
+				<li>
+					<ThingDef>Item_YinBlood</ThingDef>
+					<Count>1</Count>
+					<Rate>0.05</Rate>
+				</li>
+				<li>
+					<ThingDef>Item_GoldenBlood</ThingDef>
+					<Count>1</Count>
+					<Rate>0.05</Rate>
+				</li>
+				<li>
+					<ThingDef>Item_LifeBlood</ThingDef>
+					<Count>1</Count>
+					<Rate>0.05</Rate>
+				</li>
+				<li>
+					<ThingDef>Item_EarthSpiritBlood</ThingDef>
+					<Count>1</Count>
+					<Rate>0.05</Rate>
+				</li>
+		</ItemCache>
+
+		<Selections>
+			<li><Display>Shatter the Blood Crystal</Display>
+				<OKResult>
+				<![CDATA[	
+				local nR = me:RandomInt(1, 59) 
+				if nR <= 10 then
+					me:AddMsg(XT("[NAME] Breaks appart the crystal, it contains some synthetic monster blood"));
+					me:DropAwardItem("Item_MonsterBlood", 3);
+					me:DropAwardItem("Item_BloodCrystalRefuse", 1);	
+                elseif nR <= 17 then
+					me:AddMsg(XT("[NAME] exclaims in shock! A natural treasure has formed within the cystallization!"));
+					me:DropAwardItemFromCache(story.ItemCache, 1, 1);
+					me:DropAwardItem("Item_BloodCrystalRefuse", 1);	
+				elseif nR <= 20 then
+					me:AddMsg(XT("[NAME] exclaims in shock! A wonderous treasure has formed within the cystallization!"));
+					me:DropAwardItem("Item_BloodlineCatalyst", 1);
+					me:DropAwardItem("Item_BloodCrystalRefuse", 1);	
+				elseif nR == 21  then
+					me:AddMsg(XT("[NAME] finds the blood inside is hot to touch and contains strands of qi , comparable to monster blood, they manage to gather a few vials"));
+					me:DropAwardItem("Item_EarthEssence1", 1);
+					me:DropAwardItem("Item_MonsterBlood", 2);
+					me:DropAwardItem("Item_BloodCrystalRefuse", 1);		
+				elseif nR == 22 then
+					me:AddMsg(XT("[NAME] is shocked, the heart of the crystal is icy cold, the rigours of its formation have given birth to a crystal rich in Yin Qi"));
+					me:DropAwardItem("Item_YinOriginEmbryo", 1);
+					me:DropAwardItem("Item_MonsterBlood", 2);
+					me:DropAwardItem("Item_BloodCrystalRefuse", 1);	
+				else
+					me:AddMsg("[NAME] finds that the blood and Shards inside has been enriched with Qi and can be recovered.");	
+				    me:DropAwardItem("Item_QiEnrichBlood", 4 );
+					me:DropAwardItem("Item_BloodCrystalRefuse", 1);	
+
+				end
+				story:RemoveBindItem();
+				]]>		
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+<!--Consume Yang Blood, Uses Flags 600 to 615-->
+
+	<Story Name="Story_ConsumeBloodlineCatalyst" Parent="BaseFillingStory">
+		<DisplayName>Bloodline Catalyst</DisplayName>
+		<Desc>A Bloodline Catalyst is a spiritual treasure that occurs when Blood is infused with qi and refined over time in auspicious circumstances. Drinking it can lead to huge benifits, but there will be formidable side effects from the potent Yang Fire Qi on your body. you may drink it twice, once before becomming a cultivator and once after.</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li><Display>Drink the Catalyst</Display>
+				<DisplayCondition>
+				<![CDATA[	
+				me:GetGLevel() == 0 and me:GetFlag(600) == 0
+				]]>
+				</DisplayCondition>
+				<OKResult>
+				<![CDATA[
+				local nR = me:RandomInt(1, 30)
+				local nI = me:RandomInt(1, 5)
+				if me:GetFlag(600) == 0 then
+					me:AddMsg(XT("[NAME] Feels the Bloodline Catalyst resonate with them, but because they are only at Foundation establishment its full potential cannot be unlocked"));
+					me:SetFlag(600, 1);
+						if nR <= 5 then
+							me:AddMsg(XT("[NAME] Feels their foundation solidify as the Catalyst washes their bonemarrow..."));
+							me:AddModifier("Foundation_BloodBase", true);
+							me:AddModifier("YangBlood_F_Bones", true);
+							me:AddDamage("Jin_ThunderDamage","Bone",0.1,XT("Golden Catalyzation"));
+							me:SetFlag(609, 1);
+
+						elseif nR <= 10  then
+							me:AddMsg(XT("[NAME] Feels their foundation solidify as the Catalyst merges into their Bloodstream..."));	
+							me:AddModifier("Foundation_BloodBase", true);
+							me:AddModifier("YangBlood_F_Blood", true);
+							me:AddDamage("Mu_Corrosion","Flesh",0.1,XT("Life Catalysation"));
+							me:SetFlag(610, 1);
+
+						elseif nR <= 15 then
+							me:AddMsg(XT("[NAME] Feels their foundation solidify as the Catalyst reinforces their muscles."));
+							me:AddModifier("Foundation_BloodBase", true);
+							me:AddModifier("YangBlood_F_Muscles", true);
+							me:AddDamage("Tu_Petrifaction1","Flesh",0.1,XT("Earthspirit Catalyzation"));
+							me:SetFlag(610, 1);
+
+						elseif nR <= 20 then
+							me:AddMsg(XT("[NAME] Feels their foundation solidify as the Catalyst clenses harmonizes with their 5 Organs")); --equivalent of Twelve Principal Meridians
+							me:AddModifier("Foundation_BloodBase", true);
+							me:AddModifier("YangBlood_F_Organs", true);
+							me:AddDamage("Huo_VisceralBurn","Lung",0.1,XT("Yang Blood Purification"));
+							me:SetFlag(611, 1);
+
+						elseif nR == 25 then
+							me:AddMsg(XT("[NAME] Feels the Catalyst gently warm their Heart, greatly strengthening their foundation"));
+							me:AddModifier("Foundation_BloodBase", true);
+							me:AddModifier("YangBlood_F_Heart", true);
+							me:SetFlag(612, 1);
+
+						else
+							me:AddMsg(XT("[NAME] Screams as the Catalyst sears through their body"));
+								if 	nI == 1 then
+									me:AddDamage("Jin_ThunderDamage","Bone",0.1,XT("Golden Catalyzation"));
+									me:SetFlag(614, 1);
+
+								elseif nI == 2 then
+									me:AddDamage("Tu_Petrifaction1","Flesh",0.1,XT("Earthspirit Catalyzation"));
+									me:SetFlag(615, 1);
+
+								elseif nI == 3 then
+									me:AddDamage("Mu_Corrosion","Flesh",0.1,XT("Life Catalysation"));
+									me:SetFlag(616, 1);
+
+								elseif nI == 4 then
+									me:AddDamage("Huo_VisceralBurn","Liver",0.1,XT("Yang Catalyzation"));
+									me:SetFlag(617, 1);
+
+								else 
+									me:AddDamage("Shui_ColdPoison","Lung",0.1,XT("Yin Catalyzation"));
+									me:SetFlag(618, 1);
+								end
+							me:AddMsg(XT("In this moment [NAME] obtains some minor enlightenments about the 'Nature of Yang'"));
+							me:AddModifier("Foundation_BloodBase", true);
+							me:SetFlag(619, 1);
+						end
+					story:RemoveBindItem();
+				else
+					me:AddMsg(XT("[NAME] has already consumed Catalyst, drinking another will have no effect"));
+				end
+				]]>		
+				</OKResult>
+			</li>
+
+			<li><Display>Drink the Bloodline Catalyst</Display>
+				<DisplayCondition>
+					<![CDATA[	
+					me:GetGLevel() >= 1 and me:GetFlag(601) == 0
+					]]>
+				</DisplayCondition>
+				<OKResult>
+					<![CDATA[
+					local nR = me:RandomInt(1, 20)
+					local nI = me:RandomInt(1, 5)
+					if me:GetFlag(601) == 0 then
+						me:AddMsg(XT("[NAME] Feels the Bloodline catalyst resonate with them"));
+						me:SetFlag(601, 1);
+							if nR <= 4 then
+								me:AddMsg(XT("[NAME] Feels the Imbued Blood fusing with their bonemarrow...Your bones absorb all the Qi increasing your Qi reserves and boosting recovery and cultivation speed"));
+								me:AddModifier("Cultivator_YangBloodBase", true);
+								me:ModifierProperty("NpcLingMaxValue",0 ,0.05);
+								me:ModifierProperty("NpcLingMaxValue",100);
+								me:ModifierProperty("LingAbsorbSpeed",0 ,0.05);
+								me:ModifierProperty("NpcFight_ShieldConversionRateAddP",0.1);
+								me:SetFlag(602, 1);
+								
+							elseif nR <= 8 then
+								me:AddMsg(XT("[NAME] feels the Imbued Blood merging into their Bloodstream... Boosting Qi, reducing spell costs and making spells you cast stronger"));	
+								me:AddModifier("Cultivator_YangBloodBase", true);
+								me:ModifierProperty("NpcLingMaxValue",0 ,0.05);
+								me:ModifierProperty("NpcLingMaxValue",200);
+								me:ModifierProperty("NpcFight_SpellLingCostAddP",-0.05);
+								me:ModifierProperty("NpcFight_SpellPowerAddP",0.25);
+								me:SetFlag(603, 1);
+								
+							elseif nR <= 12 then
+								me:AddMsg(XT("[NAME] feels the Imbued Blood coil around their 5 organs... Boosting your longevity, Qi Affinity and practice speed"));
+								me:AddModifier("Cultivator_YangBloodBase", true);
+								me:ModifierProperty("NpcLingMaxValue",0 ,0.05);
+								me:ModifierProperty("NpcLingMaxValue",400);
+								me:ModifierProperty("MaxAge", 150);
+								me:ModifierProperty("DeepPracticeSpeedSpecialCoefficient",1.5);
+								me:SetFlag(604, 1);
+								
+							elseif nR <= 14 then
+								me:AddMsg(XT("[NAME] The Imbued Blood temper their Twelve Principal Meridians, expanding their capacity, durability and Qi Flow"));
+								me:AddModifier("Cultivator_YangBloodBase", true);
+								me:ModifierProperty("NpcLingMaxValue",0 ,0.1);
+								me:ModifierProperty("NpcLingMaxValue",600); 
+								me:ModifierProperty("LingAbsorbSpeed",0 ,0.2);
+								me:ModifierProperty("NpcFight_ShieldConversionRateAddP",0.2);
+								me:SetFlag(605, 1);
+								
+							elseif nR == 15 then
+								me:AddMsg(XT("[NAME] Feels the Imbued Blood fuse into their Eight Extraordinary Meridians, their spellcasting power and Qi are enhanced alot"));
+								me:AddModifier("Cultivator_YangBloodBase", true);
+								me:ModifierProperty("NpcLingMaxValue",0 ,0.15);
+								me:ModifierProperty("NpcLingMaxValue",1200); 
+								me:ModifierProperty("NpcFight_SpellLingCostAddP",-0.15);
+								me:ModifierProperty("NpcFight_SpellPowerAddP",1);
+								me:SetFlag(606, 1);
+								
+							elseif nR == 16 then
+								me:AddMsg(XT("[NAME] Feels the Imbued Blood has merged with their Spiritual Root, your natural affinity for Qi, and ability to resist it through your spirit root are massivly enhanced."));
+								me:AddModifier("Cultivator_YangBloodBase", true);
+								me:ModifierProperty("NpcLingMaxValue",0 ,0.3);
+								me:ModifierProperty("NpcLingMaxValue",2400); 
+								me:ModifierProperty("NpcFight_ShieldConversionRate",1);
+								me:ModifierProperty("NpcFight_ShieldConversionRateAddP",0.4);
+								me:ModifierProperty("AbilityLvAddV",-20);
+								me:SetFlag(607, 1);
+								
+							else
+								me:AddMsg(XT("[NAME] feels the Catalyst seer throughout their body"));
+								if 	nI == 1 then
+									me:AddDamage("Huo_VisceralBurn","Kidney",0.3,XT("Yang Blood Burn"));
+								elseif nI == 2 then
+									me:AddDamage("Huo_VisceralBurn","Genitals",0.3,XT("Yang Blood Burn"));
+								elseif nI == 3 then
+									me:AddDamage("Huo_VisceralBurn","Head",0.3,XT("Yang Blood Burn"));
+								elseif nI == 4 then
+									me:AddDamage("Huo_VisceralBurn","Liver",0.3,XT("Yang Blood Burn"));
+								else 
+									me:AddDamage("Huo_VisceralBurn","Lung",0.3,XT("Yang Blood Burn"));
+								end
+								me:AddMsg(XT("However [NAME] also feels that this fire removes some impurities and provides some small boosts to Qi, Longevity and practice speed"));
+								me:AddModifier("Cultivator_YangBloodBase", true);
+								me:ModifierProperty("AbilityLvAddV",-10);
+								me:SetFlag(608, 1);
+								
+							end
+							story:RemoveBindItem();
+					else
+						me:AddMsg(XT("[NAME] has already consumed The Bloodline Catalyst, drinking more will have no effect"));
+					end
+					]]>		
+				</OKResult>
+			</li>
+
+			<!--Refuse to take the yang Blood-->
+
+			<li><Display>Dont Drink</Display>
+				<DisplayCondition>
+					<![CDATA[	
+					 me:GetGLevel() == 0 and me:GetFlag(600) == 0 
+					]]>
+				</DisplayCondition>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME] Puts the vial back down"));
+					]]>
+				</OKResult>
+			</li>
+
+			<li><Display>Dont Drink</Display>
+				<DisplayCondition>
+					<![CDATA[	
+					 me:GetGLevel() >= 1 and me:GetFlag(601) == 0  
+					]]>
+				</DisplayCondition>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME] Puts the vial back down"));
+					]]>
+				</OKResult>
+			</li>
+
+			<!--Cultivation Bonus's for Yang Blood-->
+
+			<li><Display>Cultivation:Bloodline Catalyst Permanent Bonus</Display>
+				<DisplayCondition>
+					<![CDATA[	 
+					me:GetFlag(601) == 1
+					]]>
+				</DisplayCondition>
+				<OKResult>
+					<![CDATA[
+						me:AddMsg(XT("The Bloodline Catalyst Improved [NAME], strengthing their Qi Attunement (+1), Qi Resistance (Barrier +1), Base Qi +10%, Qi Replenishment 10%, Cultivation speed +20%, Shield Conversion Rate +25%."));
+							if me:GetFlag(602) == 1 then
+								me:AddMsg(XT("[NAME] had their Bones imbued with Metal, Earth and Fire Qi, +100 Qi, +5% Qi, +60% cultivation speed, +5% Qi Regen Rate, +10% Shield Conversion Rate."));
+							elseif me:GetFlag(603) == 1 then
+								me:AddMsg(XT("[NAME] had their Blood imbued with Wood, Water and Fire Qi, +200 Qi, +5% Qi, -5% spell cost, +25% spell power"));				
+							elseif me:GetFlag(604) == 1 then
+								me:AddMsg(XT("[NAME] had their 5 Organs imbued with Elemental Qi, +400 Qi, +5% Qi, +150 Longevity, +150% Cultivation Speed "));						
+							elseif me:GetFlag(605) == 1 then
+								me:AddMsg(XT("[NAME] had their Twelve Princpal Meridians imbued with Elemental Qi, +600 Qi, +10% Qi, +20% Qi Regen speed, +10% Shield Conversion rate "));						
+							elseif me:GetFlag(606) == 1 then
+								me:AddMsg(XT("[NAME] had their Eight Extraordinary Meridians imbued with Elemental Qi, +1200 Qi, +15% Qi, -15% spell cost, +100% spell power"));
+							elseif me:GetFlag(607) == 1 then
+								me:AddMsg(XT("[NAME] had their Spirit Root clenses with Spiritual Qi, +30% Max Qi, +2400 Qi, +40% shield conversion rate, +1 shield conversion, -20 Dao Points "));
+							elseif me:GetFlag(608) == 1 then
+								me:AddMsg(XT("[NAME] had their body purified by Yang Qi -10 Dao Points "));	
+							else
+								me:AddMsg(XT("If your reading this its a bug!"));
+							end
+					]]>
+				</OKResult>
+			</li>
+
+			<!-- Foundation Bonus's for Yang Blood-->			
+
+			<li><Display>Foundation:Bloodline Catalyst Permanent Bonus</Display>
+				<DisplayCondition>
+					<![CDATA[	 
+					me:GetFlag(600) == 1 
+					]]>
+				</DisplayCondition>
+				<OKResult>
+					<![CDATA[
+						if me:GetFlag(614) == 1 then
+							me:AddMsg(XT("Because all of the power of the Yang Blood was absorbed by their Spiritual Root, [NAME] got no generic benifits of the Yang Blood "));
+							me:AddMsg(XT("[NAME] had their Spirit Root clensed with Yang Qi, it takes on an elemental attribute "));
+						else 
+							me:AddMsg(XT("The Bloodline Catalyst Improved [NAME], strengthing their Qi Attunement (+1), burns Longevity (-25%), Improves Temperature Tolerance by +/- 15 Degrees, reduces fatigue by 10% "));
+								if me:GetFlag(609) == 1 then
+									me:AddMsg(XT("[NAME] had their Bones imbued with Metal Qi, Increasing Pain Tolerance by 0.5 and 25% "));								
+								elseif me:GetFlag(610) == 1 then
+									me:AddMsg(XT("[NAME] had their Blood imbued with Wood Qi, Increasing their Vigour and reducing fatigue consumption by 10%"));								
+								elseif me:GetFlag(611) == 1 then
+									me:AddMsg(XT("[NAME] had their Musculature imbued with Earth Qi, Increasing their movement speed (+25%) "));			
+								elseif me:GetFlag(612) == 1 then
+									me:AddMsg(XT("[NAME] had their core organs reinforced with Water Qi, increasing all base attributes by 0.2, Luck by 0.1 and Qi Attunement lvl +1 "));							
+								elseif me:GetFlag(613) == 1 then
+									me:AddMsg(XT("[NAME] had their Heart imbued with Fire Qi, improving Physique, Senses, Charm and Comprehension by +0.5 "));
+								else
+									me:AddMsg(XT("If your reading this its a bug!"));
+								end
+						end
+					]]>
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+<!-- new story here-->
+
+	<Story Name="Story_ConsumeBlood" Parent="BaseFillingStory">
+		<DisplayName>Consume Blood</DisplayName>
+		<Desc> Consume the Vial of Qi enriched blood.</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li><Display>Drink Yang Blood</Display>
+				<DisplayCondition>
+				<![CDATA[	
+				story:GetBindThing().def.Name == "Item_YangBlood"
+				]]>
+				</DisplayCondition>
+				<OKResult>
+                    <![CDATA[
+					if me:GetFlag(620) == 0 then
+						me:AddMsg(XT("[NAME] Hasn't drunk any Qi infused blood before."));
+						if me:GetGLevel() == 0 or me:GetFlag(625) == 0 then
+							me:AddMsg(XT("[NAME] drank the blood and improved their Foundation with the Yang Earthly Body innate physique."));
+							me:AddModifier("Foundation_YangBloodBase", true);
+							me:SetFlag(625, 1);
+							story:RemoveBindItem();
+						elseif me:GetGLevel() >= 1 and me:GetFlag(625) == 1 then
+							me:AddMsg(XT("[NAME] drank the blood and futher improved their cultivation and innate physique"));
+							me:AddModifier("Cultivator_YangBloodBase", true);
+							me:SetFlag(620, 1);
+							story:RemoveBindItem();
+						else
+							me:AddMsg(XT("You must improve your strength to drink more."));
+						end
+					else
+						me:AddMsg(XT("You already drank some, your body will not take any more"));
+					end		
+                    ]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Drink Yin Blood</Display>
+				<DisplayCondition>
+				<![CDATA[	
+				story:GetBindThing().def.Name == "Item_YinBlood"
+				]]>
+				</DisplayCondition>
+				<OKResult>
+                    <![CDATA[
+					if me:GetFlag(621) == 0 then
+						me:AddMsg(XT("[NAME] Hasn't drunk any Qi infused blood before."));
+						if me:GetGLevel() == 0 or me:GetFlag(626) == 0 then
+							me:AddMsg(XT("[NAME] drank the blood and improved their Foundation with the Yin Earthly Body innate physique."));
+							me:AddModifier("Foundation_YinBodyAdd", true);
+							me:SetFlag(626, 1);
+							story:RemoveBindItem();
+						elseif me:GetGLevel() >= 1 and me:GetFlag(626) == 1 then
+							me:AddMsg(XT("[NAME] drank the blood and futher improved their cultivation and innate physique"));
+							me:AddModifier("Cultivator_YinBodyAdd", true);
+							me:SetFlag(621, 1);
+							story:RemoveBindItem();
+						else
+							me:AddMsg(XT("You must improve your strength to drink more."));
+						end
+					else
+						me:AddMsg(XT("You already drank some, your body will not take any more"));
+					end		
+                    ]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Drink Golden Blood</Display>
+				<DisplayCondition>
+				<![CDATA[	
+				story:GetBindThing().def.Name == "Item_GoldenBlood"
+				]]>
+				</DisplayCondition>
+				<OKResult>
+                    <![CDATA[
+					if me:GetFlag(622) == 0 then
+						me:AddMsg(XT("[NAME] Hasn't drunk any Qi infused blood before."));
+						if me:GetGLevel() == 0 or me:GetFlag(627) == 0 then
+							me:AddMsg(XT("[NAME] drank the blood and improved their Foundation with the Golden Body innate physique."));
+							me:AddModifier("Foundation_GoldenBodyAdd", true);
+							me:SetFlag(627, 1);
+							story:RemoveBindItem();
+						elseif me:GetGLevel() >= 1 and me:GetFlag(627) == 1 then
+							me:AddMsg(XT("[NAME] drank the blood and futher improved their cultivation and innate physique"));
+							me:AddModifier("Cultivator_GoldenBodyAdd", true);
+							me:SetFlag(622, 1);
+							story:RemoveBindItem();
+						else
+							me:AddMsg(XT("You must improve your strength to drink more."));
+						end
+					else
+						me:AddMsg(XT("You already drank some your body will not take any more"));
+					end
+							
+                    ]]>
+                </OKResult>         
+            </li> 
+			
+			<li><Display>Drink Life Blood</Display>
+				<DisplayCondition>
+				<![CDATA[	
+				story:GetBindThing().def.Name == "Item_LifeBlood"
+				]]>
+				</DisplayCondition>
+				<OKResult>
+                    <![CDATA[
+					if me:GetFlag(623) == 0 then
+						me:AddMsg(XT("[NAME] Hasn't drunk any Qi infused blood before."));
+						if me:GetGLevel() == 0 or me:GetFlag(628) == 0 then
+							me:AddMsg(XT("[NAME] drank the blood and improved their Foundation with the Longevity Body innate physique."));
+							me:AddModifier("Foundation_LifeBodyAdd", true);
+							me:SetFlag(628, 1);
+							story:RemoveBindItem();
+						elseif me:GetGLevel() >= 1 and me:GetFlag(628) == 1 then
+							me:AddMsg(XT("[NAME] drank the blood and futher improved their cultivation and innate physique"));
+							me:AddModifier("Cultivator_LifeBodyAdd", true);
+							me:SetFlag(623, 1);
+							story:RemoveBindItem();
+						else
+							me:AddMsg(XT("You must improve your strength to drink more."));
+						end
+					else
+						me:AddMsg(XT("You already drank some your body will not take any more"));
+					end
+							
+                    ]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Drink Earthspirit Blood</Display>
+				<DisplayCondition>
+				<![CDATA[	
+				story:GetBindThing().def.Name == "Item_EarthSpiritBlood"
+				]]>
+				</DisplayCondition>
+				<OKResult>
+                    <![CDATA[
+					if me:GetFlag(624) == 0 then
+						me:AddMsg(XT("[NAME] Hasn't drunk any Qi infused blood before."));
+						if me:GetGLevel() == 0 or me:GetFlag(629) == 0 then
+							me:AddMsg(XT("[NAME] drank the blood and improved their Foundation with the 'Earthspirit Body' innate physique."));
+							me:AddModifier("Foundation_EarthBodyAdd", true);
+							me:SetFlag(629, 1);
+							story:RemoveBindItem();
+						elseif me:GetGLevel() >= 1 and me:GetFlag(629) == 1 then
+							me:AddMsg(XT("[NAME] drank the blood and futher improved their cultivation and innate physique"));
+							me:AddModifier("Cultivator_EarthBodyAdd", true);
+							me:SetFlag(624, 1);
+							story:RemoveBindItem();
+						else
+							me:AddMsg(XT("You must improve your strength to drink more."));
+						end
+					else
+						me:AddMsg(XT("You already drank all your body will not take any more"));
+					end
+							
+                    ]]>
+                </OKResult>         
+            </li> 
+
+			<li><Display>Dont Drink the Blood</Display>
+				<DisplayCondition>
+					<![CDATA[	
+					story:GetBindThing().def.Name == "Item_YangBlood" or
+					story:GetBindThing().def.Name == "Item_YinBlood" or 
+					story:GetBindThing().def.Name == "Item_GoldenBlood" or 
+					story:GetBindThing().def.Name == "Item_LifeBlood" or 
+					story:GetBindThing().def.Name == "Item_EarthSpiritBlood"
+					]]>
+				</DisplayCondition>
+				<OKResult>
+					<![CDATA[	
+					me:AddMsg(XT("[NAME] puts the vial back down."));
+					]]>
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+
+<!-- new story here-->
+
+</List></Stories>
+
+

@@ -1,0 +1,341 @@
+<ThingDefs><List>
+
+	<ThingDef Type="Item" Name="Rith_5EleCatalyst" Parent="DanBase">
+		<TexScale>0.8</TexScale>
+		<ThingName>Qi Catalyst</ThingName>
+		<MaxStack>9999</MaxStack>
+		<TexPath>Spr\Object\Items\5ElementCatalyst.png</TexPath>
+		<Desc>Stabilized compound containg 5 Elements Qi. Can restore some Qi. \n[size=10][color=#D06508]Useful as an alchemical catalyst[/color][/size]</Desc>	
+		<Rate>6</Rate>
+		<Beauty>9</Beauty>
+		<ElementKind>None</ElementKind>
+		<Item Lable="Dan">
+			<NotFengshuiItem>1</NotFengshuiItem>
+			<NotRandom>1</NotRandom>
+			<PhysicalLables>
+				<li>Smooth2</li>
+				<li>Hard1</li>
+			</PhysicalLables>
+			<Elixir>
+				<DiscipleOnly>1</DiscipleOnly>
+				<Ling>10000</Ling>
+			</Elixir>
+			<BeMade>
+				<WorkToMake>350</WorkToMake>
+				<CostItems>
+					<Item name = "Item_OldWoodEssence" count = "10"/>
+					<Item name = "Item_FireCoppperEssence" count = "10"/>
+					<Item name = "Item_IronMetalEssence" count = "10"/>
+					<Item name = "Item_ColdSilverEssence" count = "10"/>
+					<Item name = "Item_JadeEssence" count = "10"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<Element>
+			<Kind>None</Kind>
+			<Value>0</Value>
+		</Element>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.0431</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Rith_Dan_5ElementEssence" Parent="DanBase">
+		<TexScale>0.8</TexScale>
+		<ThingName>5 Element Essence</ThingName>
+		<MaxStack>20</MaxStack>
+		<TexPath>Spr\Object\Items\5ElementEssence.png</TexPath>
+		<Desc>Purified essence of 5 elements, Refined through a special array: \n[size=10][color=#D06508]used to boost cultivation of inner cauldron for a period of time[/color][/size]</Desc>	
+		<Rate>9</Rate>
+		<Beauty>12</Beauty>
+		<ElementKind>None</ElementKind>
+		<Item Lable="Dan">
+			<NotFengshuiItem>1</NotFengshuiItem>
+			<NotRandom>1</NotRandom>
+			<PhysicalLables>
+				<li>Smooth2</li>
+				<li>Hard1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<Elixir>
+				<Modifier>Rith_5ElementEssence</Modifier>
+			</Elixir>
+			<BeMade>
+				<WorkToMake>400</WorkToMake>
+				<CostItems>
+					<Item name = "Item_LifeWoodEmbryo" count = "1"/>
+					<Item name = "Item_YangFlameEmbryo" count = "1"/>
+					<Item name = "Item_SpiritJadeEmbryo" count = "1"/>
+					<Item name = "Item_AbyssalGoldEmbryo" count = "1"/>
+					<Item name = "Item_YinOriginEmbryo" count = "1"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<Element>
+			<Kind>None</Kind>
+			<Value>0</Value>
+		</Element>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.021</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Rith_Dan_EssGather28" Parent="DanBase">
+		<TexScale>0.8</TexScale>
+		<ThingName>Devouring Dragon Pill</ThingName>
+		<MaxStack>500</MaxStack>
+		<TexPath>res\Sprs\object\object_HULUdanyao01</TexPath>
+		<Desc>A potent pill refined using a special array:\n [size=10][color=#D06508]Greatly Boosts Essence Refinement,Cultivation speed and Reduces Hunger and Fatigue. It lasts 28 days[/color][/size] </Desc>	
+		<Rate>10</Rate>
+		<Beauty>10</Beauty>
+		<ElementKind>None</ElementKind>
+		<Item Lable="Dan">
+			<NotFengshuiItem>1</NotFengshuiItem>
+			<NotRandom>1</NotRandom>
+			<PhysicalLables>
+				<li>Smooth1</li>
+				<li>Hard1</li>
+				<li>Light1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<Elixir>
+				<Modifier>Rith_EssGather28</Modifier>
+			</Elixir>
+			<BeMade>
+				<WorkToMake>400</WorkToMake>
+				<CostItems>
+					<Item name = "Item_MonsterBlood" count = "1"/>
+					<Item name = "Item_QiEnrichBlood" count = "2"/>
+					<Item name = "Item_Dan_PracticeSpeed" count = "1"/>
+					<Item name = "Item_Dan_JingYuan3" count = "1"/>
+					<Item name = "Item_Dan_NoHunger2" count = "14"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<Element>
+			<Kind>None</Kind>
+			<Value>0</Value>
+		</Element>
+	</ThingDef>
+
+	<!--QI Attunement Boosting Pill Part 1: Meridian Forming Dan-->
+
+	<ThingDef Type="Item" Name="Rith_Dan_QiAt1" Parent="DanBase">
+		<TexScale>0.8</TexScale>
+		<ThingName>Meridian Forming Pill</ThingName>
+		<MaxStack>20</MaxStack>
+		<TexPath>Spr\Object\Items\MeridianDan1.png</TexPath>
+		<Desc>A Potent Dan that distils potential from nature. \n[size=10][color=#D06508]Opens new Meridians and enhances Longevity, it may only be taken once[/color][/size]</Desc>	
+		<Rate>10</Rate>
+		<Beauty>10</Beauty>
+		<ElementKind>None</ElementKind>
+		<Item Lable="Dan">
+			<NotFengshuiItem>1</NotFengshuiItem>
+			<NotRandom>1</NotRandom>
+			<PhysicalLables>
+				<li>Smooth1</li>
+				<li>Hard1</li>
+				<li>Light1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<Elixir>
+				<Modifier>Rith_QiAt1</Modifier>
+				<Fesistance>0</Fesistance>
+			</Elixir>
+			<BeMade>
+				<WorkToMake>900</WorkToMake>
+				<CostItems>
+					<Item name = "Item_LingQiShuiYC" count = "10"/>
+					<Item name = "Item_YangEssence" count = "1"/>
+					<Item name = "Item_YinEssence" count = "1"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<Element>
+			<Kind>None</Kind>
+			<Value>0</Value>
+		</Element>
+	</ThingDef>
+	
+	<!--QI Attunement Boosting Pill Part 2: Meridian Purifying Dan-->
+
+	<ThingDef Type="Item" Name="Rith_Dan_QiAt2" Parent="DanBase">
+		<TexScale>0.8</TexScale>
+		<ThingName>Meridian Purifying Pill</ThingName>
+		<MaxStack>20</MaxStack>
+		<TexPath>Spr\Object\Items\MeridianDan2.png</TexPath>
+		<Desc>A potent Medicine that Purifies Meridians. \n [size=10][color=#D06508]Improves Qi Attunement and Max Qi, Can only be taken once[/color][/size]</Desc>	
+		<Rate>10</Rate>
+		<Beauty>10</Beauty>
+		<ElementKind>None</ElementKind>
+		<Item Lable="Dan">
+			<NotFengshuiItem>1</NotFengshuiItem>
+			<NotRandom>1</NotRandom>
+			<PhysicalLables>
+				<li>Smooth1</li>
+				<li>Hard1</li>
+				<li>Light1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<Elixir>
+				<Modifier>Rith_QiAt2</Modifier>	
+				<Fesistance>0</Fesistance>
+			</Elixir>
+			<BeMade>
+				<WorkToMake>900</WorkToMake>
+				<CostItems>
+					<Item name = "Item_LingQiShuiYC" count = "10"/>
+					<Item name = "Rith_5EleCatalyst" count = "1"/>
+					<Item name = "Item_ThunderNirvanaEssence" count = "1"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<Element>
+			<Kind>None</Kind>
+			<Value>0</Value>
+		</Element>
+	</ThingDef>
+	
+	<!--QI Attunement Boosting Pill Part 3: Meridian Widening Dan, Can be taken 5x-->
+
+	<ThingDef Type="Item" Name="Rith_Dan_QiAt3" Parent="DanBase">
+		<TexScale>0.8</TexScale>
+		<ThingName>Meridian Widening Pill</ThingName>
+		<MaxStack>20</MaxStack>
+		<TexPath>Spr\Object\Items\MeridianDan3.png</TexPath>
+		<Desc>A miraculous pill, refined in a 3 step process. \n [size=10][color=#D06508]Widens existing meridians and increases Qi Attunement a little. it may be taken several times[/color][/size]</Desc>	
+		<Rate>10</Rate>
+		<Beauty>10</Beauty>
+		<ElementKind>None</ElementKind>
+		<Item Lable="Dan">
+			<NotFengshuiItem>1</NotFengshuiItem>
+			<NotRandom>1</NotRandom>
+			<PhysicalLables>
+				<li>Smooth1</li>
+				<li>Hard1</li>
+				<li>Light1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<Elixir>
+				<Modifier>Rith_QiAt3</Modifier>
+				<Fesistance>0.8</Fesistance>
+			</Elixir>
+			<BeMade>
+				<WorkToMake>900</WorkToMake>
+				<CostItems>
+					<Item name = "Item_LingQiShuiYC" count = "10"/>
+					<Item name = "Rith_Dan_5ElementEssence" count = "1"/>
+					<Item name = "Item_ImmortalLingStone" count = "1"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<Element>
+			<Kind>None</Kind>
+			<Value>0</Value>
+		</Element>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Rith_Dan_HeavenSeizingEss" Parent="DanBase">
+		<TexScale>0.8</TexScale>
+		<ThingName>Grand Fortune Pill</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>res\Sprs\object\object_xianshishennian01</TexPath>
+		<Desc>A Profound Dan that refines a piece of Immortal Destiny: \n[size=10][color=#D06508]Sacrifice 10% of your Longevity and some potential to Greatly Enhance your Essence Refinement, Max Qi and Luck[/color][/size]</Desc>	
+		<Rate>12</Rate>
+		<Beauty>16</Beauty>
+		<ElementKind>None</ElementKind>
+		<Item Lable="Dan">
+			<NotFengshuiItem>1</NotFengshuiItem>
+			<NotRandom>1</NotRandom>
+			<PhysicalLables>
+				<li>Smooth3</li>
+				<li>Hard1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<Elixir>
+				<DiscipleOnly>1</DiscipleOnly>
+				<Ling>200000</Ling>
+				<Modifier>Rith_HeavenSeizingEss</Modifier>
+				<Fesistance>0</Fesistance>
+			</Elixir>
+			<BeMade>
+				<WorkToMake>750</WorkToMake>
+				<CostItems>
+					<Item name = "Item_EarthEssence" count = "5"/>
+					<Item name = "Item_EarthEssence1" count = "5"/>
+					<Item name = "Item_LingMuXueJie" count = "3"/>
+					<Item name = "Item_XianBone" count = "1"/>
+					<Item name = "Item_ThunderAir" count = "1"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<Element>
+			<Kind>None</Kind>
+			<Value>0</Value>
+		</Element>
+		<Light>
+			<Value>20</Value>
+			<Failing>0.8</Failing>
+			<FailRadius>1</FailRadius>
+			<Radius>2</Radius>
+			<Color>006BFFFF</Color>
+		</Light>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.0021</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Rith_Dan_TribulationDelay1Year" Parent="DanBase">
+		<TexScale>0.8</TexScale>
+		<ThingName>Heaven Blinding Pill</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\Dan_TribulationDelay1Year.png</TexPath>
+		<Desc>A Profound Dan that contains energy able to blind the heavens:\n [size=10][color=#D06508]A pill that can be taken to decieve the heavens for 1 year, a miracle of the Great Sage Hongjun. divinity from simple means.[/color][/size] </Desc>	
+		<Rate>12</Rate>
+		<Beauty>16</Beauty>
+		<ElementKind>None</ElementKind>
+		<Item Lable="Dan">
+			<NotFengshuiItem>1</NotFengshuiItem>
+			<NotRandom>1</NotRandom>
+			<PhysicalLables>
+				<li>Smooth3</li>
+				<li>Hard1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<Elixir>
+				<DiscipleOnly>1</DiscipleOnly>
+				<Modifier>Dan_TribulationDelay</Modifier>
+			</Elixir>
+			<BeMade>
+				<WorkToMake>400</WorkToMake>
+				<CostItems>
+					<Item name = "Item_MonsterBlood" count = "1"/>
+					<Item name = "Item_LingCrystal" count = "5"/>
+					<Item name = "Item_Mint" count = "100"/>
+					<Item name = "Item_MagicHerb" count = "100"/>
+					<Item name = "Item_RedGinseng" count = "10"/>
+					<Item name = "Item_PurpleGanodermaLucidum" count = "10"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<Element>
+			<Kind>None</Kind>
+			<Value>0</Value>
+		</Element>
+		<Light>
+			<Value>20</Value>
+			<Failing>0.8</Failing>
+			<FailRadius>1</FailRadius>
+			<Radius>2</Radius>
+			<Color>006BFFFF</Color>
+		</Light>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.0021</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+</List></ThingDefs>

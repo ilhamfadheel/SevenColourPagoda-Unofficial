@@ -1,0 +1,473 @@
+<ThingDefs><List>
+
+<!-- Qi Condensing Crystal, Basic building item for QI gathering stuff-->
+
+	<ThingDef Type="Item" Name="Item_QiConCrystal" Parent="DrugBase">
+		<ThingName>Qi Condensing Crystal</ThingName>
+		<TexPath>Spr\Object\Items\QiCondenseStone.png</TexPath>	
+		<Desc>A Spirit Crystal that has been specially purified. Can restore some Qi. \n[size=10][color=#D06508] They make excellent array cores.[/color][/size]</Desc>
+		<Rate>8</Rate>
+		<Beauty>16</Beauty>
+		<MaxStack>9999</MaxStack>
+		<ElementKind>None</ElementKind>
+		<Item Lable="LingStone">
+			<BeMaterial>
+					<NamePrefix></NamePrefix>
+					<CostMultiplier>1</CostMultiplier>
+			</BeMaterial>
+			<PhysicalLables>
+				<li>Heavy1</li>
+				<li>Hard1</li>
+			</PhysicalLables>
+			<BeMade>
+				<WorkToMake>460</WorkToMake>
+					<CostItems>
+						<Item name = "Rith_5EleCatalyst" count = "1"/>
+						<Item name = "Item_LingCrystal" count = "1"/>
+					</CostItems>
+			</BeMade>
+			<Elixir>
+				<DiscipleOnly>1</DiscipleOnly>
+				<Ling>30000</Ling>
+			</Elixir>		
+		</Item>
+		 <Ling>
+		<AddionLing>45</AddionLing>
+		<AddionRadius>3</AddionRadius>
+		<AddionFailing>1</AddionFailing>
+		<AddionFailRadius>1</AddionFailRadius>
+		
+		<Attenuation>0</Attenuation>
+		<Absorption>0</Absorption>
+		<Accommodate>0</Accommodate>
+		</Ling>
+		<Light>
+			<Value>30</Value>
+			<Failing>0.6</Failing>
+			<FailRadius>1</FailRadius>
+			<Radius>2</Radius>
+			<Color>358BA7FF</Color>
+		</Light>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.125</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_QiEnrichInk" Parent="DrugBase">
+		<ThingName>Qi-Enriched Ink</ThingName>
+		<TexPath>Spr\Object\Items\SpecialInk.png</TexPath>	
+		<Desc>Qi Enriched Ink: Specially refined Ink Made using the Myriad Souls Cauldron. \n[size=10][color=#D06508]Used in making divination scrolls...[/color][/size]</Desc>
+		<MaxHitPoints>500</MaxHitPoints>
+		<MaxStack>9999</MaxStack>
+		<Rate>6</Rate>
+		<Beauty>6</Beauty>
+		<ElementKind>None</ElementKind>
+		<Item Lable="Spell">
+		<PhysicalLables>
+			<li>Liquid</li>
+		</PhysicalLables>
+		<BeMade>
+			<WorkToMake>550</WorkToMake>
+			<CostItems>
+				<Item name = "Rith_5EleCatalyst" count = "1"/>
+				<Item name = "Item_QiConCrystal" count = "1"/>
+				<Item name = "Item_LingCrystal" count = "1"/>
+			</CostItems>
+			</BeMade>		
+		</Item>
+		<Element>
+			<Kind>None</Kind>
+			<Value>12</Value>         
+			<Radius>1</Radius>
+			<Failing>0.7</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+<!--Soul-Crystal Cluster: Item crafted from Soul Cauldron, use its special effect to get Soul Crystals-->
+
+	<ThingDef Type="Item" Name="Item_RefSoulFrag" Parent="MaterialBase">
+		<ThingName>Refined Soul Crystal</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\SoulCrystalAgglomeration.png</TexPath>
+		<Desc>A special aglomeration of crystalized soul fragments: \n[size=10][color=#D06508]If you pry it appart you might find something useful.[/color][/size]</Desc>	
+		<Beauty>8</Beauty>	
+		<Rate>10</Rate>
+		<ElementKind>None</ElementKind>
+		<Flammability>0</Flammability>
+		<Item Lable="SoulCrystal">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>匣</FabaoSuffix>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Hard1</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<ElementPowerWhenBeMain>3</ElementPowerWhenBeMain>
+				<LingNumberRate>0.35</LingNumberRate>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>700</WorkToMake>
+				<CostItems>
+					<Item name = "Item_QiEnrichInk" count = "2"/>
+					<Item name = "Item_QiConCrystal" count = "1"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<StoryBnts>
+			<li Name="Open" Desc="Break Open the Crystal Cluster?" Story="Story_Item_RefSoulFrag" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+		<Light>
+			<Value>30</Value>
+			<Failing>0.6</Failing>
+			<FailRadius>1</FailRadius>
+			<Radius>2</Radius>
+			<Color>9370DBFF</Color>
+		</Light>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.075</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_ShiftingVoidCrystal" Parent="MaterialBase">
+		<ThingName>Shifting Void Crystal</ThingName>
+		<MaxStack>99</MaxStack>
+		<TexPath>Spr\Object\Items\ShiftingVoidCrystal.png</TexPath>
+		<Desc>A natural aglomeration of crystallized Qi that seems to twist space in some way: \n[size=10][color=#D06508]Void type Qi is very rare but forms an important component of certain arrays and objects...[/color][/size] </Desc>	
+		<Beauty>16</Beauty>	
+		<Rate>12</Rate>
+		<ElementKind>None</ElementKind>
+		<Flammability>-1</Flammability>
+		<Item Lable="LingStone">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+			<PhysicalLables>
+				<li>GreatThing_Ling</li>
+				<li>Light1</li>
+				<li>Hard1</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+				<BeautyWhenBeMain>9</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>16</ElementPowerWhenBeMain>
+				<LingNumberRate>0.45</LingNumberRate>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>800</WorkToMake>
+				<CostItems>
+					<Item name = "Item_RefSoulFrag" count = "1"/>
+					<Item name = "Item_ImmortalLingStone" count = "1"/>
+					<Item name = "Rith_Dan_5ElementEssence" count = "1"/>
+					<Item name = "Rith_5EleCatalyst" count = "1"/>											
+				</CostItems>
+			</BeMade>
+		</Item>
+		<!--<StoryBnts>
+			<li Name="Examine" Desc="Examine the Void Crystal" Appoint="3" Story="Story_VoidCrystal" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>-->
+		<Ling>
+			<AddionLing>80</AddionLing>
+			<AddionRadius>4</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>None</Kind>
+			<Value>15</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.05</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_LightningSoul" Parent="MaterialBase">
+		<ThingName>Lightning Soul</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\LightningSoul.png</TexPath>
+		<FabaoTexPath>Spr\Object\Items\LighteningSoulTreasure.png</FabaoTexPath>	
+		<Desc>A Nascent Soul refined within the Myriad Soul Cauldron: \n[size=10][color=#D06508] It has a profound relationship with Primal Lightening and Tribulations. \n If equiped during a breakthrough it may become a treasure.[/color][/size]</Desc>	
+		<Beauty>16</Beauty>	
+		<Rate>12</Rate>
+		<ElementKind>Jin</ElementKind>
+		<Flammability>-1</Flammability>
+		<Item Lable="Other" Kind="Equipment">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+			<PhysicalLables>
+				<li>GreatThing_Ling_JinLian</li>
+				<li>GreatThing_Fly</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+				<BeautyWhenBeMain>9</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>12</ElementPowerWhenBeMain>
+				<LingNumberRate>0.45</LingNumberRate>
+			</BeMaterial>
+				<BeMade>
+					<WorkToMake>1100</WorkToMake>
+					<CostItems>
+						<Item name = "Item_RefSoulFrag" count = "1"/>
+						<Item name = "Item_Dan_LingYuanZhong" count = "1"/>
+						<Item name = "Item_ThunderNirvanaEssence" count = "1"/>
+						<Item name = "Item_ThunderAir" count = "1"/>
+					</CostItems>
+			</BeMade>
+			<Fabao>
+				<ActiveCondition>
+					<Condition eventid = "BrokenNeck" des = "Carry through Nascent Soul Breakthrough" needcount = "1" lParam = "God" />
+				</ActiveCondition>
+				<SpecialAbility>
+					<Ability Kind="AtkRateDamageAddp" fParam1="0.01" fParam2="5" nParam1="0" Desc="When dealing damage, there is a 10% chance to deal 5x times the damage."/>
+					<Ability Kind="Sync_AddEquptDataModifier" sParam1="Mibao_QiDefense" Desc="Qi Defence +10 lvls"/>
+				</SpecialAbility>
+			</Fabao>				
+		</Item>
+		<!--<StoryBnts>
+			<li Name="Examine" Desc="Examine the Lightning Soul" Appoint="3" Story="Story_LightningSoul" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>-->
+		<Ling>
+			<AddionLing>100</AddionLing>
+			<AddionRadius>2</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Jin</Kind>
+			<Value>10</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_SoulEssenceLoci" Parent="MaterialBase">
+		<ThingName>SoulEssence Loci</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\SoulEssenceLoci.png</TexPath>
+		<Desc>Crystalised Nascent Potentia refined within the Myriad Souls Cauldron: \n[size=10][color=#D06508]The primordial energies of elemental Yin and Yang coalesce within, interact with it.[/color][/size]</Desc>	
+		<Beauty>16</Beauty>	
+		<Rate>10</Rate>
+		<ElementKind>None</ElementKind>
+		<Flammability>
+			<Flammability>-1</Flammability>
+		</Flammability>
+		<Item Lable="SoulCrystal">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+			<PhysicalLables>
+				<li>Light2</li>
+				<li>Soft1</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+				<BeautyWhenBeMain>9</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>12</ElementPowerWhenBeMain>
+				<LingNumberRate>0.45</LingNumberRate>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>1200</WorkToMake>
+				<CostItems>
+					<Item name = "Item_RefSoulFrag" count = "1"/>
+					<Item name = "Item_YangFlameEmbryo" count = "1"/>
+					<Item name = "Item_YinOriginEmbryo" count = "1"/>
+					<Item name = "Item_LingQiShuiYC" count = "5"/>
+				</CostItems>
+			</BeMade>				
+		</Item>
+		<StoryBnts>
+			<li Name="Examine" Desc="Examine the Loci" Appoint="3" Story="Story_SoulEssenceLoci" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+		<Ling>
+			<AddionLing>100</AddionLing>
+			<AddionRadius>2</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>None</Kind>
+			<Value>10</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_ImmortalJadeSlip_Blank" Parent="MaterialBase">
+		<ThingName>Immortal Jade Slip</ThingName>
+		<TexPath>Spr\Object\Items\Item_JadeSlip4Blank.png</TexPath>	
+		<Desc>Specially refined piece of Spiritual Jade, used as a standard container to hold information. \n[size=10][color=#D06508]exceptionally rare in the lower realms, Immortal Jade Slips are used to hold laws, formations, recipies and other high density knowledge...[/color][/size]</Desc>
+		<MaxHitPoints>1200</MaxHitPoints>
+		<MaxStack>100</MaxStack>
+		<Rate>10</Rate>
+		<Beauty>110</Beauty>
+		<ElementKind>None</ElementKind>
+		<Item Lable="LingStone">
+			<PhysicalLables>
+			<li>Smooth2</li>
+			<li>Hard2</li>
+			<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMade>
+				<WorkToMake>1000</WorkToMake>
+				<CostItems>
+					<Item name = "Item_ImmortalLingStone" count = "1"/>
+					<Item name = "Item_ExtremeJade" count = "1"/>
+				</CostItems>
+			</BeMade>			
+		</Item>
+		<Element>
+			<Kind>None</Kind>
+			<Value>1</Value>         
+			<Radius>1</Radius>
+			<Failing>0.7</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<Ling>
+			<AddionLing>5</AddionLing>
+			<AddionRadius>1</AddionRadius>
+			<AddionFailing>0</AddionFailing>
+			<AddionFailRadius>0</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>4</Accommodate>
+		</Ling>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_8ThunderArrayCore" Parent="MaterialBase">
+		<ThingName>8-Thunders Array Core</ThingName>
+			<MaxStack>1</MaxStack>
+			<TexPath>Spr\Object\Items\8ThunderArrayCore.png</TexPath>
+			<Desc> Powerful Metal/Thunder attribute catalyst:\n[size=10][color=#D06508]Used as the embryos of the 8 swords within the 8 Thunder Array.[/color][/size]</Desc>	
+			<Beauty>16</Beauty>	
+			<Rate>12</Rate>
+			<ElementKind>Jin</ElementKind>
+			<Flammability>-1</Flammability>
+			<Item Lable="LingStone">
+				<NotRandom>1</NotRandom>
+				<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+				<PhysicalLables>
+					<li>HighDensity2</li>
+					<li>GreatThing_Ling</li>
+				</PhysicalLables>
+				<BeMaterial>
+					<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+					<BeautyWhenBeMain>9</BeautyWhenBeMain>
+					<ElementPowerWhenBeMain>16</ElementPowerWhenBeMain>
+					<LingNumberRate>0.45</LingNumberRate>
+				</BeMaterial>
+				<BeMade>
+					<WorkToMake>100</WorkToMake>
+					<CostItems>
+						<Item name = "Item_ThunderNirvanaEssence" count = "1"/>
+						<Item name = "Item_LightningSoul" count = "1"/>
+						<Item name = "Item_StellarMetalEmbryo" count = "8"/>
+						<Item name = "Item_7ColourScroll" count = "8"/>
+					</CostItems>
+				</BeMade>			
+			</Item>
+		<!--<StoryBnts>
+			<li Name="Examine" Desc="Examine the Array Core" Appoint="3" Story="Story_8ThunderArray" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>-->
+		<Ling>
+			<AddionLing>100</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Jin</Kind>
+			<Value>15</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.001</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_OriginGateArrayCore" Parent="MaterialBase">
+		<ThingName>Origin Gate Array Core</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\OriginGateArrayCore.png</TexPath>
+		<Desc> Powerful catalyst formed out of Origin Water.\n[size=10][color=#D06508] Used as the basis for several array buildings...[/color][/size]</Desc>	
+		<Beauty>16</Beauty>	
+		<Rate>12</Rate>
+		<ElementKind>Shui</ElementKind>
+		<Flammability>-1</Flammability>
+		<Item Lable="LingStone">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+			<PhysicalLables>
+				<li>HighDensity2</li>
+				<li>GreatThing_Ling</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+				<BeautyWhenBeMain>9</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>16</ElementPowerWhenBeMain>
+				<LingNumberRate>0.45</LingNumberRate>
+			</BeMaterial>
+			<BeMade>
+				<WorkToMake>100</WorkToMake>
+				<CostItems>
+					<Item name = "Item_AncientWitheredEssence" count = "4"/>
+					<Item name = "Item_LightningSoul" count = "1"/>
+					<Item name = "Item_YinEssence" count = "4"/>
+					<Item name = "Item_7ColourScroll" count = "8"/>
+				</CostItems>
+			</BeMade>			
+		</Item>
+		<!--<StoryBnts>
+			<li Name="Examine" Desc="Examine the Array Core" Appoint="3" Story="Story_8ThunderArray" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>-->
+		<Ling>
+			<AddionLing>100</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Shui</Kind>
+			<Value>15</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.001</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+</List></ThingDefs>

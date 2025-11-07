@@ -1,0 +1,485 @@
+<ThingDefs><List>
+
+<!-- Basic Items from Blood Cauldron-->
+
+	<ThingDef Type="Item" Name="Item_NormalBlood" Parent="DrugBase">
+		<ThingName>Normal Blood</ThingName>
+		<TexPath>Spr\Object\Items\NormalBlood.png</TexPath>	
+		<Desc>A large container of Normal Animal Blood, you can drink it as is, but its not plesant...</Desc>
+		<MaxHitPoints>500</MaxHitPoints>
+		<MaxStack>9999</MaxStack>
+		<Rate>3</Rate>
+		<Beauty>2</Beauty>
+		<ElementKind>None</ElementKind>
+		<Item Lable="Drug">
+			<PhysicalLables>
+				<li>Liquid</li>
+			</PhysicalLables>
+			<Food>
+				<EatDirectable>0</EatDirectable>
+				<Nutrition>30</Nutrition>
+				<Water>30</Water>
+				<Poisonousness>0</Poisonousness>
+				<FunAddion>-5</FunAddion>
+			</Food>	
+			<BeMade>
+				<WorkToMake>150</WorkToMake>
+				<StuffCategories>
+					<Stuff name = "Meat"/>
+				</StuffCategories>
+				<CostStuffCount>5</CostStuffCount>
+				<CostItems>
+					<Item name = "Item_Water" count = "40"/>
+				</CostItems>
+			</BeMade>	
+		</Item>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_QiEnrichBlood" Parent="DrugBase">
+		<ThingName>Qi Enriched Blood</ThingName>
+		<TexPath>Spr\Object\Items\SpecialBlood.png</TexPath>	
+		<Desc>Qi Enriched Blood: synthetically enriched within the Blood Cauldron and twice refined, it Oozes Qi into the ambient environment</Desc>
+		<MaxHitPoints>500</MaxHitPoints>
+		<MaxStack>9999</MaxStack>
+		<Rate>5</Rate>
+		<Beauty>6</Beauty>
+		<ElementKind>None</ElementKind>
+		<Item Lable="Drug">
+			<PhysicalLables>
+				<li>Liquid</li>
+			</PhysicalLables>
+			<Food>
+				<EatDirectable>0</EatDirectable>
+				<Nutrition>60</Nutrition>
+				<Water>60</Water>
+				<Poisonousness>0</Poisonousness>
+				<FunAddion>0</FunAddion>
+			</Food>	
+			<BeMade>
+				<WorkToMake>200</WorkToMake>
+				<CostItems>
+					<Item name = "Item_NormalBlood" count = "3"/>
+					<Item name = "Item_LingQiShuiYC" count = "1"/>
+					<Item name = "Item_LingStone" count = "2"/>
+				</CostItems>
+			</BeMade>
+		</Item>
+		<Element>
+			<Kind>Huo</Kind>
+			<Value>12</Value>         
+			<Radius>1</Radius>
+			<Failing>0.7</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<Ling>
+			<AddionLing>25</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>0</AddionFailing>
+			<AddionFailRadius>0</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>4</Accommodate>
+		</Ling>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_BloodCrystalRefuse" Parent="MaterialBase">
+		<ThingName>Bloodcrystal Refuse</ThingName>
+		<TexPath>Spr\Object\Items\BloodCrystalRefuse.png</TexPath>	
+		<Desc>A batch of refuse from breaking open blood crystals or refining Qi enriched blood in the Blood Cauldron...\n[size=10][color=#D06508]It really is disgusting, but appears to be Fire Attributed and might have a use.[/color][/size]</Desc>
+		<MaxHitPoints>500</MaxHitPoints>
+		<MaxStack>9999</MaxStack>
+		<Rate>1</Rate>
+		<Beauty>1</Beauty>
+		<ElementKind>Huo</ElementKind>
+		<Item Lable="Other">
+			<PhysicalLables>
+				<li>Rough1</li>
+				<li>LowDensity1</li>
+			</PhysicalLables>
+			<BeMade>
+				<WorkToMake>150</WorkToMake>
+				<CostItems>
+					<Item name = "Item_LingQiShuiYC" count = "1"/>
+					<Item name = "Item_LingStone" count = "3"/>
+					<Item name = "Item_QiEnrichBlood" count = "2"/>
+				</CostItems>
+			</BeMade>			
+		</Item>
+		<Element>
+			<Kind>Huo</Kind>
+			<Value>1</Value>         
+			<Radius>1</Radius>
+			<Failing>0.7</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<Ling>
+			<AddionLing>7</AddionLing>
+			<AddionRadius>2</AddionRadius>
+			<AddionFailing>0</AddionFailing>
+			<AddionFailRadius>0</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>4</Accommodate>
+		</Ling>
+		<Heat>
+			<Value>10</Value>
+			<Radius>1</Radius>
+			<RoomValue>100</RoomValue>
+			<Failing>0.6</Failing>
+			<FailRadius>1</FailRadius>
+		</Heat>
+	</ThingDef>
+
+	<!-- Advanced Blood Cauldron Items and Story Scripts -->
+
+	<ThingDef Type="Item" Name="Item_CondensedBlood" Parent="DrugBase">
+		<ThingName>Blood Crystal</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\CrystallizedBlood.png</TexPath>
+		<Desc>A crytalization of blood essence produced by the Myriad Blood Cauldron: \n[size=10][color=#D06508]Break it open...carefully![/color][/size]</Desc>	
+		<Beauty>4</Beauty>	
+		<Rate>5</Rate>
+		<ElementKind>None</ElementKind>
+		<Flammability>0</Flammability>
+		<Item Lable="Drug">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>匣</FabaoSuffix>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Hard1</li>
+			</PhysicalLables>
+			<BeMade>
+				<WorkToMake>450</WorkToMake>
+				<CostItems>
+					<Item name = "Item_MonsterBlood" count = "1"/>
+					<Item name = "Item_BloodCrystalRefuse" count = "1"/>
+					<Item name = "Item_QiEnrichBlood" count = "3"/>
+					<Item name = "Item_StoneEssence" count = "5"/>
+				</CostItems>
+			</BeMade>			
+		</Item>
+		<StoryBnts>
+			<li Name="Extract" Desc="Break open the crystallization" Story="Story_Item_CondensedBlood" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+		<ProduceMode>
+			<WorldDrop>2</WorldDrop>
+			<DropRate>0.10</DropRate>
+		</ProduceMode>
+	</ThingDef>
+	
+	<ThingDef Type="Item" Name="Item_RefinedBloodCrystal" Parent="MaterialBase">
+		<ThingName>Refined Blood Crystal</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\RefinedBloodCrystal.png</TexPath>
+		<Desc>Refined from once processed bloodcrystal fragments and various Qi rich items: \n[size=10][color=#D06508]There is a small chance of something special being found of you break it open.[/color][/size]  </Desc>	
+		<Beauty>7</Beauty>	
+		<Rate>7</Rate>
+		<ElementKind>None</ElementKind>
+		<Flammability>0</Flammability>
+		<Item Lable="LingStone">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>匣</FabaoSuffix>
+			<PhysicalLables>
+				<li>Light1</li>
+				<li>Hard2</li>
+			</PhysicalLables>
+			<BeMade>
+				<WorkToMake>850</WorkToMake>
+				<CostItems>
+					<Item name = "Item_CondensedBlood" count = "4"/>
+					<Item name = "Item_LingQiShuiYC" count = "3"/>
+					<Item name = "Item_BloodCrystalRefuse" count = "4"/>
+				</CostItems>
+			</BeMade>			
+		</Item>
+		<StoryBnts>
+			<li Name="Extract" Desc="Break open the crystallization" Story="Story_RefinedBloodCrystal" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.045</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_BloodlineCatalyst" Parent="DrugBase">
+		<ThingName>Bloodline Catalyst</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\Blood_BloodlineCatalyst.png</TexPath>
+		<Desc>A natural treasure formed in the Blood Cauldron: \n[size=10][color=#D06508] Consumiung the Bloodline catalyst will awaken a persons ability to aquire elemental blood affinities.\nYou can drink this twice, once as an outer disciple and once as an inner disciple.[/color][/size] </Desc>	
+		<Beauty>9</Beauty>	
+		<Rate>9</Rate>
+		<ElementKind>None</ElementKind>
+		<Flammability>0</Flammability>
+		<Item Lable="Drug">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+			<PhysicalLables>
+				<li>GreatThing_Ling</li>
+				<li>Liquid</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+				<BeautyWhenBeMain>8</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>12</ElementPowerWhenBeMain>
+				<LingNumberRate>0.45</LingNumberRate>
+			</BeMaterial>	
+		</Item>
+		<StoryBnts>
+			<li Name="Drink" Desc="Drink the Blood" Appoint="3" Story="Story_ConsumeBloodlineCatalyst" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+		<ProduceMode>
+			<WorldDrop>1</WorldDrop>
+			<DropRate>0.01</DropRate>
+		</ProduceMode>
+	</ThingDef>
+
+<!--Rare Elemental Blood Item crafted by Blood Cauldron: Use its special effect to get a onetime permenant stat boost at both Outer and Inner Disciple Status-->
+
+	<ThingDef Type="Item" Name="Item_YangBlood" Parent="DrugBase">
+		<ThingName>Yang Blood</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\Blood_Yang.png</TexPath>
+		<Desc>A natural treasure formed in the Blood Cauldron: \n[size=10][color=#D06508] Drinking Yang Blood can give unexpected benifits, or lead to disaster. \n You can drink this twice, once as an outer disciple and once as an inner disciple. [/color][/size] </Desc>	
+		<Beauty>9</Beauty>	
+		<Rate>9</Rate>
+		<ElementKind>Huo</ElementKind>
+		<Flammability>0</Flammability>
+		<Item Lable="Drug">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+			<PhysicalLables>
+				<li>GreatThing_Ling</li>
+				<li>Liquid</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+				<BeautyWhenBeMain>8</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>12</ElementPowerWhenBeMain>
+				<LingNumberRate>0.45</LingNumberRate>
+			</BeMaterial>
+		</Item>
+		<StoryBnts>
+			<li Name="Drink" Desc="Drink the Blood" Appoint="3" Story="Story_ConsumeBlood" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+		<Ling>
+			<AddionLing>75</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Huo</Kind>
+			<Value>10</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<Heat>
+			<Value>100</Value>
+			<Radius>4</Radius>
+			<RoomValue>350</RoomValue>
+			<Failing>0.6</Failing>
+			<FailRadius>1</FailRadius>
+		</Heat>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_YinBlood" Parent="DrugBase">
+		<ThingName>Yin Blood</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\Blood_Yin.png</TexPath>
+		<Desc>A natural treasure formed in the Blood Cauldron: \n[size=10][color=#D06508] Drinking Yin Blood can give unexpected benifits, or lead to disaster. \n You can drink this twice, once as an outer disciple and once as an inner disciple.[/color][/size] </Desc>	
+		<Beauty>9</Beauty>	
+		<Rate>9</Rate>
+		<ElementKind>Shui</ElementKind>
+		<Flammability>0</Flammability>
+		<Item Lable="Drug">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+			<PhysicalLables>
+				<li>GreatThing_Ling</li>
+				<li>Liquid</li>
+			</PhysicalLables>
+			<BeMaterial>
+				<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+				<BeautyWhenBeMain>8</BeautyWhenBeMain>
+				<ElementPowerWhenBeMain>12</ElementPowerWhenBeMain>
+				<LingNumberRate>0.45</LingNumberRate>
+			</BeMaterial>		
+		</Item>
+		<StoryBnts>
+			<li Name="Drink" Desc="Drink the Blood" Appoint="3" Story="Story_ConsumeBlood" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+		<Ling>
+			<AddionLing>75</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Shui</Kind>
+			<Value>10</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+		<Heat>
+			<Value>-100</Value>
+			<Radius>4</Radius>
+			<RoomValue>350</RoomValue>
+			<Failing>0.6</Failing>
+			<FailRadius>1</FailRadius>
+		</Heat>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_GoldenBlood" Parent="DrugBase">
+		<ThingName>Golden Blood</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\Blood_Golden.png</TexPath>
+		<Desc>A natural treasure formed in the Blood Cauldron: \n[size=10][color=#D06508] Drinking Golden Blood can give unexpected benifits, or lead to disaster. \n You can drink this twice, once as an outer disciple and once as an inner disciple.[/color][/size] </Desc>	
+		<Beauty>9</Beauty>	
+		<Rate>9</Rate>
+		<ElementKind>Jin</ElementKind>
+		<Flammability>
+			<Flammability>0</Flammability>
+		</Flammability>
+		<Item Lable="Drug">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+		<PhysicalLables>
+			<li>GreatThing_Ling</li>
+			<li>Liquid</li>
+		</PhysicalLables>
+		<BeMaterial>
+			<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+			<BeautyWhenBeMain>8</BeautyWhenBeMain>
+			<ElementPowerWhenBeMain>12</ElementPowerWhenBeMain>
+			<LingNumberRate>0.45</LingNumberRate>
+		</BeMaterial>		
+		</Item>
+		<StoryBnts>
+			<li Name="Drink" Desc="Drink the Blood" Appoint="3" Story="Story_ConsumeBlood" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+		<Ling>
+			<AddionLing>75</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Jin</Kind>
+			<Value>10</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_LifeBlood" Parent="DrugBase">
+		<ThingName>Life Blood</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\Blood_Life.png</TexPath>
+		<Desc>A natural treasure formed in the Blood Cauldron: \n[size=10][color=#D06508] Drinking Golden Blood can give unexpected benifits, or lead to disaster. \n You can drink this twice, once as an outer disciple and once as an inner disciple.[/color][/size] </Desc>	
+		<Beauty>9</Beauty>	
+		<Rate>9</Rate>
+		<ElementKind>Mu</ElementKind>
+		<Flammability>
+			<Flammability>0</Flammability>
+		</Flammability>
+		<Item Lable="Drug">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+		<PhysicalLables>
+			<li>GreatThing_Ling</li>
+			<li>Liquid</li>
+		</PhysicalLables>
+		<BeMaterial>
+			<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+			<BeautyWhenBeMain>8</BeautyWhenBeMain>
+			<ElementPowerWhenBeMain>12</ElementPowerWhenBeMain>
+			<LingNumberRate>0.45</LingNumberRate>
+		</BeMaterial>		
+		</Item>
+		<StoryBnts>
+			<li Name="Drink" Desc="Drink the Blood" Appoint="3" Story="Story_ConsumeBlood" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+		<Ling>
+			<AddionLing>75</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Mu</Kind>
+			<Value>10</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+	<ThingDef Type="Item" Name="Item_EarthSpiritBlood" Parent="DrugBase">
+		<ThingName>Earthspirit Blood</ThingName>
+		<MaxStack>1</MaxStack>
+		<TexPath>Spr\Object\Items\Blood_EarthSpirit.png</TexPath>
+		<Desc>A natural treasure formed in the Blood Cauldron: \n[size=10][color=#D06508] Drinking Earthspirit Blood can give unexpected benifits, or lead to disaster. \n You can drink this twice, once as an outer disciple and once as an inner disciple.[/color][/size] </Desc>	
+		<Beauty>9</Beauty>	
+		<Rate>9</Rate>
+		<ElementKind>Tu</ElementKind>
+		<Flammability>
+			<Flammability>0</Flammability>
+		</Flammability>
+		<Item Lable="Drug">
+			<NotRandom>1</NotRandom>
+			<FabaoSuffix>液,水,雾,烟,霭</FabaoSuffix>
+		<PhysicalLables>
+			<li>GreatThing_Ling</li>
+			<li>Liquid</li>
+		</PhysicalLables>
+		<BeMaterial>
+			<FlammabilityWhenBeMain>0</FlammabilityWhenBeMain>
+			<BeautyWhenBeMain>8</BeautyWhenBeMain>
+			<ElementPowerWhenBeMain>12</ElementPowerWhenBeMain>
+			<LingNumberRate>0.45</LingNumberRate>
+		</BeMaterial>			
+		</Item>
+		<StoryBnts>
+			<li Name="Drink" Desc="Drink the Blood" Appoint="3" Story="Story_ConsumeBlood" Cost="5" Icon="res/Sprs/ui/icon_hand"/>
+		</StoryBnts>
+		<Ling>
+			<AddionLing>75</AddionLing>
+			<AddionRadius>3</AddionRadius>
+			<AddionFailing>0.9</AddionFailing>
+			<AddionFailRadius>1</AddionFailRadius>
+			
+			<Attenuation>0.1</Attenuation>
+			<Absorption>0.8</Absorption>
+			<Accommodate>40</Accommodate>
+		</Ling>
+		<Element>
+			<Kind>Tu</Kind>
+			<Value>10</Value>         
+			<Radius>4</Radius>
+			<Failing>0.9</Failing>
+			<FailRadius>1</FailRadius>
+		</Element>
+	</ThingDef>
+
+</List></ThingDefs>
